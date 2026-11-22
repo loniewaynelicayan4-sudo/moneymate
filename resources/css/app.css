@@ -1,0 +1,240 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@keyframes splash-mark-in {
+    from { opacity: 0; transform: translateY(6px) scale(0.94); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes splash-mark-draw {
+    from { stroke-dashoffset: 100; }
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes splash-copy-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes splash-fill {
+    0% { transform: scaleX(0); }
+    62% { transform: scaleX(0.72); }
+    100% { transform: scaleX(1); }
+}
+
+@keyframes splash-dot {
+    0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+    30% { opacity: 1; transform: translateY(-2px); }
+}
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+
+    --color-canvas: #f5f7fb;
+    --color-surface: #ffffff;
+    --color-line: #e7ecf3;
+    --color-subtle: #f9fafd;
+
+    --color-brand: #4778f5;
+    --color-brand-strong: #3563d6;
+    --color-brand-tint: #edf2ff;
+
+    --color-ink: #172b4d;
+    --color-ink-soft: #50617b;
+    --color-ink-muted: #7b879a;
+
+    --color-navy: #0f2854;
+    --color-navy-800: #111f38;
+    --color-navy-700: #1b2d49;
+    --color-navy-600: #2b3b52;
+    --color-navy-muted: #a4b2c8;
+    --color-auth: #1c4d8d;
+
+    --color-success: #16a878;
+    --color-success-tint: #e9f7f1;
+    --color-danger: #e35d6a;
+    --color-danger-tint: #fdeef0;
+    --color-danger-strong: #d7292e;
+    --color-error: #ff383c;
+    --color-info-tint: #bde8f5;
+    --color-sand: #e7d9c9;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        @apply bg-canvas font-sans text-ink antialiased;
+    }
+
+    html.splash-active,
+    html.splash-active body {
+        overflow: hidden;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    :focus-visible {
+        @apply outline-2 outline-offset-2 outline-brand;
+    }
+}
+
+@layer components {
+    .field {
+        @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[15px] text-ink placeholder:text-ink-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20;
+    }
+
+    .field-error {
+        @apply border-error focus:border-error focus:ring-error/20;
+    }
+
+    .label {
+        @apply mb-2 block text-sm font-semibold text-ink;
+    }
+
+    .hint {
+        @apply mt-1.5 text-[13px] text-ink-muted;
+    }
+
+    .error-text {
+        @apply mt-1.5 text-[13px] font-medium text-danger-strong;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-ghost,
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .btn-primary {
+        @apply bg-brand text-white hover:bg-brand-strong;
+    }
+
+    .btn-ghost {
+        @apply border border-line bg-surface text-ink hover:bg-subtle;
+    }
+
+    .btn-danger {
+        @apply bg-danger-strong text-white hover:bg-danger;
+    }
+
+    .card {
+        @apply rounded-3xl border border-line bg-surface;
+    }
+
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 rounded-xl px-4 py-3 text-[15px] font-medium text-navy-muted transition hover:bg-white/5 hover:text-white;
+    }
+
+    .nav-link-active {
+        @apply bg-white/10 text-white;
+    }
+
+    .splash-screen {
+        @apply fixed inset-0 z-[100] grid place-items-center overflow-hidden bg-surface px-6 text-ink;
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 420ms;
+    }
+
+    .splash-screen[data-state='leaving'] {
+        @apply pointer-events-none;
+        opacity: 0;
+    }
+
+    .splash-screen[data-state='hidden'] {
+        @apply pointer-events-none;
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .splash-content {
+        @apply flex w-full max-w-[300px] flex-col items-center text-center;
+    }
+
+    .splash-mark {
+        @apply relative grid size-12 place-items-center rounded-[14px] border border-line bg-surface text-brand;
+        box-shadow: 0 1px 2px rgba(23, 43, 77, 0.05), 0 10px 28px rgba(23, 43, 77, 0.04);
+        animation: splash-mark-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .splash-mark::after {
+        @apply absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-brand ring-2 ring-surface;
+        animation: splash-copy-in 360ms ease-out 520ms both;
+    }
+
+    .splash-mark svg path:first-child {
+        stroke-dasharray: 100;
+        animation: splash-mark-draw 760ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+    }
+
+    .splash-name {
+        animation: splash-copy-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 170ms both;
+    }
+
+    .splash-tagline {
+        animation: splash-copy-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+    }
+
+    .splash-progress {
+        @apply h-0.5 w-full overflow-hidden rounded-full bg-line;
+    }
+
+    .splash-progress-fill {
+        @apply h-full w-full origin-left rounded-full bg-ink/75;
+        animation: splash-fill 1300ms cubic-bezier(0.4, 0, 0.2, 1) 300ms both;
+    }
+
+    .splash-status {
+        animation: splash-copy-in 420ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+    }
+
+    .splash-dots {
+        @apply flex items-center gap-1;
+    }
+
+    .splash-dots i {
+        @apply size-1 rounded-full bg-ink-muted;
+        animation: splash-dot 1200ms ease-in-out infinite;
+    }
+
+    .splash-dots i:nth-child(2) {
+        animation-delay: 140ms;
+    }
+
+    .splash-dots i:nth-child(3) {
+        animation-delay: 280ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .splash-screen,
+    .splash-screen[data-state='leaving'],
+    .splash-screen[data-state='hidden'] {
+        transition-duration: 1ms;
+        transition-delay: 0s;
+    }
+
+    .splash-content,
+    .splash-mark,
+    .splash-mark::after,
+    .splash-mark svg path:first-child,
+    .splash-name,
+    .splash-tagline,
+    .splash-progress-fill,
+    .splash-status,
+    .splash-dots i {
+        animation: none !important;
+    }
+}
