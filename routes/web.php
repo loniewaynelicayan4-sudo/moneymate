@@ -8,9 +8,12 @@ use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleAuthController;
+use App\Http\Controllers\GoogleCalendarSyncController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecurringTransactionController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\SavingsGoalController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
@@ -53,6 +56,9 @@ Route::middleware('auth')->group(function (): void {
 
     Route::resource('categories', CategoryController::class)->except(['show']);
     Route::resource('budgets', BudgetController::class)->except(['show']);
+    Route::resource('recurring', RecurringTransactionController::class)->except(['show']);
+    Route::resource('savings-goals', SavingsGoalController::class);
+    Route::post('/savings-goals/{savingsGoal}/contribute', [SavingsGoalController::class, 'contribute'])->name('savings-goals.contribute');
 
     Route::get('/settings', [SettingsController::class, 'edit'])->name('settings.edit');
     Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
@@ -60,6 +66,7 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/auth/google/redirect', [GoogleAuthController::class, 'redirect'])->name('google.redirect')->middleware('throttle:6,1');
     Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('google.callback')->middleware('throttle:6,1');
     Route::post('/auth/google/disconnect', [GoogleAuthController::class, 'disconnect'])->name('google.disconnect');
+    Route::post('/auth/google/calendar/sync', [GoogleCalendarSyncController::class, 'sync'])->name('google.calendar.sync');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');

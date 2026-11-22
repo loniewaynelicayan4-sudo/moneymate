@@ -36,7 +36,7 @@ class GoogleAuthTest extends TestCase
         $this->assertSame('google-client-id', $query['client_id']);
         $this->assertSame(route('google.callback'), $query['redirect_uri']);
         $this->assertSame('code', $query['response_type']);
-        $this->assertSame('openid email profile', $query['scope']);
+        $this->assertSame('openid email profile https://www.googleapis.com/auth/calendar.events', $query['scope']);
         $this->assertSame($this->app['session.store']->get('google_oauth_state'), $query['state']);
     }
 

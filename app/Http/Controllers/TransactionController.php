@@ -3,11 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Enums\TransactionType;
-use App\Http\Controllers\Concerns\EvaluatesTransactionAlerts;
 use App\Http\Controllers\Concerns\ResolvesMonth;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Models\Category;
 use App\Models\Transaction;
+use App\Notifications\TransactionAlertEvaluator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -15,7 +15,9 @@ use Illuminate\View\View;
 
 class TransactionController extends Controller
 {
-    use EvaluatesTransactionAlerts, ResolvesMonth;
+    use ResolvesMonth;
+
+    public function __construct(private TransactionAlertEvaluator $alertEvaluator) {}
 
     public function index(Request $request): View
     {
@@ -76,7 +78,7 @@ class TransactionController extends Controller
             'is_private' => $request->boolean('is_private'),
         ]);
 
-        $alertCount = $this->sendTransactionAlerts($request->user(), $transaction);
+        $alertCount = $this->alertEvaluator->handle($request->user(), $transaction);
         $status = $alertCount > 0
             ? 'Transaction saved. '.$alertCount.' new notification'.($alertCount === 1 ? '' : 's').'.'
             : 'Transaction saved.';

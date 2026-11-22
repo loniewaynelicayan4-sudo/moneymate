@@ -64,6 +64,16 @@ class User extends Authenticatable
         return $this->hasOne(UserGoogleAccount::class);
     }
 
+    public function recurringTransactions(): HasMany
+    {
+        return $this->hasMany(RecurringTransaction::class);
+    }
+
+    public function savingsGoals(): HasMany
+    {
+        return $this->hasMany(SavingsGoal::class);
+    }
+
     public function setting(): UserSetting
     {
         if ($this->relationLoaded('settings') && $this->settings !== null) {

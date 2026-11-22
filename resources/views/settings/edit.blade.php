@@ -102,11 +102,8 @@
                 <label class="mt-5 flex items-start gap-3">
                     <input type="checkbox" name="weekly_summary_enabled" value="1" class="mt-0.5 size-4 rounded border-line text-brand focus:ring-brand" @checked(old('weekly_summary_enabled', $setting->weekly_summary_enabled))>
                     <span class="text-[14px] text-ink-soft">
-                        <span class="flex items-center gap-2 font-semibold text-ink">
-                            Weekly money summary
-                            <span class="chip bg-subtle text-ink-muted">Coming soon</span>
-                        </span>
-                        Your preference is saved until weekly emails are available.
+                        <span class="font-semibold text-ink">Weekly money summary</span>
+                        Get an email every Monday with last week's income, expenses, and net result.
                     </span>
                 </label>
             </section>
@@ -118,7 +115,7 @@
 
         <section class="card p-6">
             <h2 class="text-xl font-bold text-ink">Connected accounts</h2>
-            <p class="mt-1 text-[13px] text-ink-muted">Link Google now so future calendar and contact features can be enabled later.</p>
+            <p class="mt-1 text-[13px] text-ink-muted">Link Google to sync your transactions as calendar events. Tokens are stored encrypted.</p>
 
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
@@ -131,10 +128,16 @@
                 </div>
 
                 @if ($googleAccount)
-                    <form method="POST" action="{{ route('google.disconnect') }}">
-                        @csrf
-                        <button type="submit" class="btn-ghost">Disconnect</button>
-                    </form>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <form method="POST" action="{{ route('google.calendar.sync') }}">
+                            @csrf
+                            <button type="submit" class="btn-ghost">Sync calendar</button>
+                        </form>
+                        <form method="POST" action="{{ route('google.disconnect') }}">
+                            @csrf
+                            <button type="submit" class="btn-ghost">Disconnect</button>
+                        </form>
+                    </div>
                 @else
                     <a href="{{ route('google.redirect') }}" class="btn-ghost">Connect Google</a>
                 @endif

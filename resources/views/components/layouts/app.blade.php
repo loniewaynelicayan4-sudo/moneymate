@@ -7,6 +7,8 @@
         ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => 'dashboard', 'active' => request()->routeIs('dashboard')],
         ['label' => 'Transactions', 'route' => 'transactions.index', 'icon' => 'transactions', 'active' => request()->routeIs('transactions.*')],
         ['label' => 'Budgets', 'route' => 'budgets.index', 'icon' => 'calendar', 'active' => request()->routeIs('budgets.*')],
+        ['label' => 'Recurring', 'route' => 'recurring.index', 'icon' => 'transactions', 'active' => request()->routeIs('recurring.*')],
+        ['label' => 'Savings goals', 'route' => 'savings-goals.index', 'icon' => 'wallet', 'active' => request()->routeIs('savings-goals.*')],
         ['label' => 'Categories', 'route' => 'categories.index', 'icon' => 'filter', 'active' => request()->routeIs('categories.*')],
         ['label' => 'Reports', 'route' => 'reports.index', 'icon' => 'reports', 'active' => request()->routeIs('reports.*')],
         ['label' => 'Settings', 'route' => 'settings.edit', 'icon' => 'settings', 'active' => request()->routeIs('settings.*')],

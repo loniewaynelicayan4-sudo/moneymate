@@ -1,20 +1,17 @@
 <?php
 
-namespace App\Http\Controllers\Concerns;
+namespace App\Notifications;
 
 use App\Enums\TransactionType;
 use App\Models\Transaction;
 use App\Models\User;
-use App\Notifications\BudgetLimitExceeded;
-use App\Notifications\LargeTransactionRecorded;
-use App\Notifications\LowBalanceWarning;
 
-trait EvaluatesTransactionAlerts
+class TransactionAlertEvaluator
 {
     /**
      * Send the alerts triggered by a newly recorded transaction.
      */
-    protected function sendTransactionAlerts(User $user, Transaction $transaction): int
+    public function handle(User $user, Transaction $transaction): int
     {
         $sent = 0;
 
