@@ -120,19 +120,19 @@
             <h2 class="text-xl font-bold text-danger-strong">Delete account</h2>
             <p class="mt-1 text-[13px] text-ink-soft">Your data will be removed from the app. Export a copy first if you need one.</p>
             <div class="mt-5 flex flex-wrap gap-3">
-                <a href="{{ route('reports.export', ['month' => now()->format('Y-m')]) }}" download class="btn-ghost">Export CSV first</a>
+                <a href="{{ route('reports.export', ['range' => 'all']) }}" download class="btn-ghost">Export all data first</a>
                 <button type="button" class="btn-danger" data-open-dialog="#delete-profile-dialog">Delete account</button>
             </div>
         </section>
     </div>
 
-    <dialog id="delete-profile-dialog" class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-xl backdrop:bg-navy/40">
+    <dialog id="delete-profile-dialog"{{ $errors->has('password') ? ' open' : '' }} aria-labelledby="delete-profile-title" class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-xl backdrop:bg-navy/40">
         <form method="POST" action="{{ route('profile.destroy') }}" class="space-y-5">
             @csrf
             @method('DELETE')
 
             <div>
-                <h2 class="text-xl font-bold text-ink">Delete your account?</h2>
+                <h2 id="delete-profile-title" class="text-xl font-bold text-ink">Delete your account?</h2>
                 <p class="mt-1 text-[13px] text-ink-soft">Enter your password to confirm. This cannot be undone.</p>
             </div>
 

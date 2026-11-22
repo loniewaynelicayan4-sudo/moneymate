@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\TransactionType;
 use Carbon\CarbonInterface;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Collection;
 
 #[Fillable(['name', 'email', 'password', 'student_id', 'school', 'avatar_path'])]
 #[Hidden(['password', 'remember_token'])]
@@ -46,14 +48,27 @@ class User extends Authenticatable
         return $this->hasMany(Transaction::class);
     }
 
+    public function budgets(): HasMany
+    {
+        return $this->hasMany(Budget::class);
+    }
+
     public function setting(): UserSetting
     {
-        return $this->settings()->firstOrCreate([], [
+        if ($this->relationLoaded('settings') && $this->settings !== null) {
+            return $this->settings;
+        }
+
+        $setting = $this->settings()->firstOrCreate([], [
             'default_currency' => 'PHP',
             'country_code' => 'PH',
             'date_format' => 'MMM DD, YYYY',
             'timezone' => 'Asia/Manila',
         ]);
+
+        $this->setRelation('settings', $setting);
+
+        return $setting;
     }
 
     public function initials(): string
@@ -77,27 +92,44 @@ class User extends Authenticatable
         $end = $month->copy()->endOfMonth();
 
         $grouped = $this->transactions()
-            ->whereBetween('occurred_on', [$start->toDateString(), $end->toDateString()])
+            ->between($start->toDateString(), $end->toDateString())
             ->selectRaw('type, SUM(amount) as total, COUNT(*) as aggregate')
             ->groupBy('type')
             ->get()
             ->keyBy('type');
 
-        $income = (float) ($grouped->get('income')?->total ?? 0);
-        $expenses = (float) ($grouped->get('expense')?->total ?? 0);
+        $income = (float) ($grouped->get(TransactionType::Income->value)?->total ?? 0);
+        $expenses = (float) ($grouped->get(TransactionType::Expense->value)?->total ?? 0);
 
         return [
             'income' => $income,
             'expenses' => $expenses,
             'net' => $income - $expenses,
-            'income_count' => (int) ($grouped->get('income')?->aggregate ?? 0),
-            'expense_count' => (int) ($grouped->get('expense')?->aggregate ?? 0),
+            'income_count' => (int) ($grouped->get(TransactionType::Income->value)?->aggregate ?? 0),
+            'expense_count' => (int) ($grouped->get(TransactionType::Expense->value)?->aggregate ?? 0),
             'balance' => $this->balanceAsOf($end),
             'savings_rate' => $income > 0 ? (($income - $expenses) / $income) * 100 : null,
         ];
     }
 
-    public function balanceAsOf(CarbonInterface $date): float
+    /**
+     * @return Collection<int, Transaction>
+     */
+    public function categoryTotalsForMonth(CarbonInterface $month): Collection
+    {
+        $start = $month->copy()->startOfMonth();
+        $end = $month->copy()->endOfMonth();
+
+        return $this->transactions()
+            ->ofType(TransactionType::Expense)
+            ->between($start->toDateString(), $end->toDateString())
+            ->selectRaw('category_id, SUM(amount) as total, COUNT(*) as aggregate')
+            ->groupBy('category_id')
+            ->orderByDesc('total')
+            ->get();
+    }
+
+    public function balanceAsOf(CarbonInterface $date, ?Transaction $except = null): float
     {
         $setting = $this->setting();
         $opening = (float) $setting->opening_balance;
@@ -107,6 +139,7 @@ class User extends Authenticatable
         }
 
         $query = $this->transactions()
+            ->when($except !== null, fn ($query) => $query->whereKeyNot($except->getKey()))
             ->where('occurred_on', '<=', $date->toDateString());
 
         if ($setting->opening_balance_date !== null) {
@@ -118,7 +151,9 @@ class User extends Authenticatable
             ->groupBy('type')
             ->pluck('total', 'type');
 
-        return $opening + (float) ($sums['income'] ?? 0) - (float) ($sums['expense'] ?? 0);
+        return $opening
+            + (float) ($sums[TransactionType::Income->value] ?? 0)
+            - (float) ($sums[TransactionType::Expense->value] ?? 0);
     }
 
     /**
@@ -128,17 +163,32 @@ class User extends Authenticatable
      */
     public function trend(CarbonInterface $endMonth, int $months = 6): array
     {
+        $start = $endMonth->copy()->startOfMonth()->subMonths($months - 1);
+        $end = $endMonth->copy()->endOfMonth();
+
+        $rows = $this->transactions()
+            ->between($start->toDateString(), $end->toDateString())
+            ->selectRaw('substr(occurred_on, 1, 7) as period, type, SUM(amount) as total')
+            ->groupBy('period', 'type')
+            ->get();
+
+        $totals = $rows->mapWithKeys(function (Transaction $row): array {
+            $type = $row->type instanceof TransactionType ? $row->type->value : (string) $row->type;
+
+            return [$row->getAttribute('period').'|'.$type => (float) $row->total];
+        });
+
         $trend = [];
 
         for ($i = $months - 1; $i >= 0; $i--) {
             $month = $endMonth->copy()->startOfMonth()->subMonths($i);
-            $totals = $this->totalsForMonth($month);
+            $key = $month->format('Y-m');
 
             $trend[] = [
                 'month' => $month,
                 'label' => $month->format('M'),
-                'income' => $totals['income'],
-                'expenses' => $totals['expenses'],
+                'income' => $totals->get($key.'|'.TransactionType::Income->value, 0.0),
+                'expenses' => $totals->get($key.'|'.TransactionType::Expense->value, 0.0),
             ];
         }
 

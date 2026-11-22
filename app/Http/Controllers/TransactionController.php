@@ -32,7 +32,10 @@ class TransactionController extends Controller
         $transactions = $user->transactions()
             ->with('category')
             ->whereBetween('occurred_on', [$start, $end])
-            ->when($filters['q'] !== '', fn ($query) => $query->where('description', 'like', '%'.$filters['q'].'%'))
+            ->when($filters['q'] !== '', function ($query) use ($filters): void {
+                $pattern = str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $filters['q']);
+                $query->whereRaw("description LIKE ? ESCAPE '!'", ['%'.$pattern.'%']);
+            })
             ->when($filters['category'] > 0, fn ($query) => $query->where('category_id', $filters['category']))
             ->when(in_array($filters['type'], TransactionType::values(), true), fn ($query) => $query->where('type', $filters['type']))
             ->latest('occurred_on')
@@ -53,12 +56,14 @@ class TransactionController extends Controller
     public function create(Request $request): View
     {
         $user = $request->user();
+        $today = now();
 
         return view('transactions.create', [
             'categories' => Category::query()->availableTo($user)->orderBy('name')->get(),
             'setting' => $user->setting(),
-            'defaultDate' => now()->toDateString(),
-            'currentBalance' => $user->balanceAsOf(now()),
+            'defaultDate' => $today->toDateString(),
+            'currentBalance' => $user->balanceAsOf($today),
+            'previewDate' => $today,
         ]);
     }
 
@@ -80,11 +85,14 @@ class TransactionController extends Controller
     {
         Gate::authorize('update', $transaction);
 
+        $previewDate = $transaction->occurred_on;
+
         return view('transactions.edit', [
             'transaction' => $transaction,
             'categories' => Category::query()->availableTo($request->user())->orderBy('name')->get(),
             'setting' => $request->user()->setting(),
-            'currentBalance' => $request->user()->balanceAsOf(now()),
+            'currentBalance' => $request->user()->balanceAsOf($previewDate, $transaction),
+            'previewDate' => $previewDate,
         ]);
     }
 

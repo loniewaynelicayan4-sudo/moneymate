@@ -6,6 +6,8 @@
     $navigation = [
         ['label' => 'Dashboard', 'route' => 'dashboard', 'icon' => 'dashboard', 'active' => request()->routeIs('dashboard')],
         ['label' => 'Transactions', 'route' => 'transactions.index', 'icon' => 'transactions', 'active' => request()->routeIs('transactions.*')],
+        ['label' => 'Budgets', 'route' => 'budgets.index', 'icon' => 'calendar', 'active' => request()->routeIs('budgets.*')],
+        ['label' => 'Categories', 'route' => 'categories.index', 'icon' => 'filter', 'active' => request()->routeIs('categories.*')],
         ['label' => 'Reports', 'route' => 'reports.index', 'icon' => 'reports', 'active' => request()->routeIs('reports.*')],
         ['label' => 'Settings', 'route' => 'settings.edit', 'icon' => 'settings', 'active' => request()->routeIs('settings.*')],
     ];
@@ -21,6 +23,10 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-canvas">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
+        Skip to content
+    </a>
+
     @if ($showSplash)
         <x-splash-screen :message="$splashMessage ?? 'Getting your workspace ready'" />
     @endif
@@ -90,14 +96,14 @@
             <header class="flex h-[94px] items-center justify-between gap-6 border-b border-line bg-surface px-6 lg:px-12">
                 <div class="flex items-center gap-3 text-sm">
                     <span class="text-ink-muted">Workspace</span>
-                    <span class="text-line">/</span>
-                    <span class="font-semibold text-ink">{{ $breadcrumb }}</span>
+                    <span class="text-ink-muted" aria-hidden="true">/</span>
+                    <span class="truncate font-semibold text-ink">{{ $breadcrumb }}</span>
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <button type="button" class="grid size-[38px] place-items-center rounded-full border border-line text-ink-soft transition hover:bg-subtle" aria-label="Notifications">
+                    <a href="{{ route('settings.edit') }}" class="grid size-[38px] place-items-center rounded-full border border-line text-ink-soft transition hover:bg-subtle" aria-label="Notification settings">
                         <x-icon name="bell" class="size-[21px]" />
-                    </button>
+                    </a>
                     <details class="relative" data-user-menu>
                         <summary class="grid size-[38px] cursor-pointer list-none place-items-center rounded-full bg-brand-tint text-sm font-bold text-brand transition hover:bg-brand hover:text-white [&::-webkit-details-marker]:hidden" aria-label="Open account menu">
                             {{ $user->initials() }}
@@ -129,7 +135,7 @@
 
             <nav class="flex gap-2 overflow-x-auto border-b border-line bg-surface px-6 py-3 lg:hidden" aria-label="Mobile navigation">
                 @foreach ($navigation as $item)
-                    <a href="{{ route($item['route']) }}" class="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold {{ $item['active'] ? 'bg-brand-tint text-brand' : 'text-ink-soft' }}">
+                    <a href="{{ route($item['route']) }}" @if ($item['active']) aria-current="page" @endif class="whitespace-nowrap rounded-full border-b-2 px-4 py-2 text-sm font-semibold {{ $item['active'] ? 'border-brand bg-brand-tint text-brand' : 'border-transparent text-ink-soft' }}">
                         {{ $item['label'] }}
                     </a>
                 @endforeach
@@ -140,14 +146,14 @@
                 </x-logout-form>
             </nav>
 
-            <main class="flex-1 px-6 py-8 lg:px-12">
+            <main id="main-content" class="flex-1 px-6 py-8 lg:px-12">
                 {{ $slot }}
             </main>
         </div>
     </div>
 
     @if (session('status'))
-        <div data-toast class="fixed right-6 top-6 z-50 flex items-center gap-3 rounded-2xl border border-success/20 bg-success-tint px-5 py-4 text-sm font-semibold text-success shadow-lg transition duration-200">
+        <div data-toast role="status" aria-live="polite" class="fixed right-6 top-6 z-50 flex items-center gap-3 rounded-2xl border border-success/20 bg-success-tint px-5 py-4 text-sm font-semibold text-success shadow-lg transition duration-200">
             <span class="grid size-6 place-items-center rounded-full bg-success text-white">
                 <x-icon name="check" class="size-4" />
             </span>

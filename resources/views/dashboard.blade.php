@@ -142,8 +142,30 @@
             </div>
 
             <div class="mt-6 h-[280px]">
-                <canvas data-chart-config="{{ json_encode($chartConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}" data-currency-symbol="{{ $symbol }}"></canvas>
+                <canvas
+                    role="img"
+                    aria-label="Income and expenses over the last six months"
+                    aria-describedby="cash-flow-chart-data"
+                    data-chart-config="{{ json_encode($chartConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}"
+                    data-currency-symbol="{{ $symbol }}"
+                ></canvas>
             </div>
+
+            <table id="cash-flow-chart-data" class="sr-only">
+                <caption>Income and expenses over the last six months</caption>
+                <thead>
+                    <tr><th scope="col">Month</th><th scope="col">Income</th><th scope="col">Expenses</th></tr>
+                </thead>
+                <tbody>
+                    @foreach ($trend as $point)
+                        <tr>
+                            <th scope="row">{{ $point['label'] }}</th>
+                            <td>{{ $symbol }}{{ number_format($point['income'], 2) }}</td>
+                            <td>{{ $symbol }}{{ number_format($point['expenses'], 2) }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
         </section>
     </div>
 </x-layouts.app>

@@ -25,15 +25,21 @@ class PasswordResetLinkController extends Controller
             'email.email' => 'Please enter a valid university email address.',
         ]);
 
-        $user = User::query()->where('email', $request->string('email')->toString())->first();
+        $request->session()->forget('dev_reset_link');
 
-        if ($user !== null) {
-            $token = Password::broker()->createToken($user);
+        $status = Password::sendResetLink($request->only('email'), function (User $user, string $token): void {
             $user->sendPasswordResetNotification($token);
 
-            $request->session()->put('dev_reset_link', app()->isLocal()
-                ? route('password.reset', ['token' => $token, 'email' => $user->email])
-                : null);
+            if (app()->isLocal()) {
+                session()->put('dev_reset_link', route('password.reset', [
+                    'token' => $token,
+                    'email' => $user->email,
+                ]));
+            }
+        });
+
+        if ($status === Password::RESET_THROTTLED) {
+            return back()->with('status', 'Please wait a moment before requesting another reset link.');
         }
 
         return redirect()->route('password.sent')->with(

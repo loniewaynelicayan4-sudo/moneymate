@@ -6,6 +6,7 @@ use App\Enums\TransactionType;
 use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -133,5 +134,74 @@ class TransactionTest extends TestCase
             ->assertOk()
             ->assertSee('Groceries at the mall')
             ->assertDontSee('Scholarship payout');
+    }
+
+    public function test_search_treats_like_wildcards_as_literal_characters(): void
+    {
+        $user = User::factory()->create();
+
+        Transaction::factory()->for($user)->create([
+            'description' => '100% certain',
+            'occurred_on' => now()->toDateString(),
+        ]);
+        Transaction::factory()->for($user)->create([
+            'description' => '100 percent certain',
+            'occurred_on' => now()->toDateString(),
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('transactions.index', ['q' => '100%']))
+            ->assertOk()
+            ->assertSee('100% certain')
+            ->assertDontSee('100 percent certain');
+    }
+
+    public function test_users_cannot_update_another_users_transaction(): void
+    {
+        $user = User::factory()->create();
+        $transaction = Transaction::factory()->create();
+
+        $this->actingAs($user)
+            ->put(route('transactions.update', $transaction), [
+                'type' => 'expense',
+                'amount' => 10,
+                'occurred_on' => now()->toDateString(),
+            ])
+            ->assertForbidden();
+    }
+
+    public function test_users_cannot_delete_another_users_transaction(): void
+    {
+        $user = User::factory()->create();
+        $transaction = Transaction::factory()->create();
+
+        $this->actingAs($user)
+            ->delete(route('transactions.destroy', $transaction))
+            ->assertForbidden();
+    }
+
+    public function test_edit_balance_preview_excludes_the_transaction_being_edited(): void
+    {
+        $this->travelTo(Carbon::parse('2026-11-22 12:00:00'));
+
+        $user = User::factory()->create();
+        $user->setting()->update([
+            'opening_balance' => 1000,
+            'opening_balance_date' => '2026-11-01',
+        ]);
+
+        $edited = Transaction::factory()->for($user)->create([
+            'amount' => 200,
+            'occurred_on' => '2026-11-10',
+        ]);
+        Transaction::factory()->for($user)->income()->create([
+            'amount' => 500,
+            'occurred_on' => '2026-11-15',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('transactions.edit', $edited))
+            ->assertOk()
+            ->assertSee('data-current-balance="1000"', false);
     }
 }

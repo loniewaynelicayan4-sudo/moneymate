@@ -62,7 +62,7 @@
                                 <option value="{{ $timezone }}" @selected(old('timezone', $setting->timezone) === $timezone)>{{ $timezone }}</option>
                             @endforeach
                         </select>
-                        <p class="hint">Used for "today" and weekly summaries.</p>
+                        <p class="hint">Saved for your upcoming weekly summary.</p>
                         @error('timezone')
                             <p class="error-text">{{ $message }}</p>
                         @enderror
@@ -102,8 +102,11 @@
                 <label class="mt-5 flex items-start gap-3">
                     <input type="checkbox" name="weekly_summary_enabled" value="1" class="mt-0.5 size-4 rounded border-line text-brand focus:ring-brand" @checked(old('weekly_summary_enabled', $setting->weekly_summary_enabled))>
                     <span class="text-[14px] text-ink-soft">
-                        <span class="block font-semibold text-ink">Weekly money summary</span>
-                        A short email each week with your income, expenses, and savings rate.
+                        <span class="flex items-center gap-2 font-semibold text-ink">
+                            Weekly money summary
+                            <span class="chip bg-subtle text-ink-muted">Coming soon</span>
+                        </span>
+                        Your preference is saved until weekly emails are available.
                     </span>
                 </label>
             </section>
@@ -160,9 +163,9 @@
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <p class="text-[15px] font-semibold text-ink">Export transactions</p>
-                    <p class="text-[13px] text-ink-muted">A CSV of this month's income and expenses.</p>
+                    <p class="text-[13px] text-ink-muted">A CSV of every income and expense you have logged.</p>
                 </div>
-                <a href="{{ route('reports.export', ['month' => now()->format('Y-m')]) }}" download class="btn-ghost">
+                <a href="{{ route('reports.export', ['range' => 'all']) }}" download class="btn-ghost">
                     <x-icon name="download" class="size-4" /> Export CSV
                 </a>
             </div>
@@ -175,13 +178,13 @@
         </section>
     </div>
 
-    <dialog id="delete-account-dialog" class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-xl backdrop:bg-navy/40">
+    <dialog id="delete-account-dialog"{{ $errors->has('password') ? ' open' : '' }} aria-labelledby="delete-account-title" class="w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-xl backdrop:bg-navy/40">
         <form method="POST" action="{{ route('profile.destroy') }}" class="space-y-5">
             @csrf
             @method('DELETE')
 
             <div>
-                <h2 class="text-xl font-bold text-ink">Delete your account?</h2>
+                <h2 id="delete-account-title" class="text-xl font-bold text-ink">Delete your account?</h2>
                 <p class="mt-1 text-[13px] text-ink-soft">Enter your password to confirm. This cannot be undone.</p>
             </div>
 

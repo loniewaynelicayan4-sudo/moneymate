@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateProfileRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ProfileController extends Controller
@@ -44,8 +45,24 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        DB::transaction(function () use ($user): void {
+            $user->transactions()->delete();
+            $user->budgets()->delete();
+            $user->categories()->delete();
+            $user->settings()->delete();
+
+            $user->forceFill([
+                'name' => 'Deleted user',
+                'email' => 'deleted-'.$user->id.'@deleted.moneymate.test',
+                'student_id' => null,
+                'school' => null,
+                'avatar_path' => null,
+            ])->save();
+
+            $user->delete();
+        });
+
         Auth::guard('web')->logout();
-        $user->delete();
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();

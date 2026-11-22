@@ -50,8 +50,27 @@
                 <x-month-nav :month="$month" route="reports.index" />
                 <a href="{{ route('reports.export', ['month' => $month->format('Y-m')]) }}" download class="btn-ghost">
                     <x-icon name="download" class="size-4" />
-                    Export CSV
+                    Export month
                 </a>
+                <a href="{{ route('reports.export', ['range' => 'all']) }}" download class="btn-ghost">
+                    <x-icon name="download" class="size-4" />
+                    Export all
+                </a>
+                <details class="relative">
+                    <summary class="btn-ghost cursor-pointer list-none">Custom range</summary>
+                    <form method="GET" action="{{ route('reports.export') }}" class="absolute right-0 top-[calc(100%+8px)] z-20 w-72 space-y-4 rounded-2xl border border-line bg-surface p-4 shadow-xl">
+                        <input type="hidden" name="range" value="custom">
+                        <div>
+                            <label for="export-from" class="label">From</label>
+                            <input id="export-from" name="from" type="date" required class="field">
+                        </div>
+                        <div>
+                            <label for="export-to" class="label">To</label>
+                            <input id="export-to" name="to" type="date" required class="field">
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Download CSV</button>
+                    </form>
+                </details>
             </div>
         </div>
 
@@ -89,8 +108,30 @@
                     </div>
                 @else
                     <div class="mt-6 h-[280px]">
-                        <canvas data-chart-config="{{ json_encode($doughnutConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}" data-currency-symbol="{{ $symbol }}"></canvas>
+                        <canvas
+                            role="img"
+                            aria-label="Spending by category for {{ $month->format('F Y') }}"
+                            aria-describedby="spending-chart-data"
+                            data-chart-config="{{ json_encode($doughnutConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}"
+                            data-currency-symbol="{{ $symbol }}"
+                        ></canvas>
                     </div>
+
+                    <table id="spending-chart-data" class="sr-only">
+                        <caption>Spending by category for {{ $month->format('F Y') }}</caption>
+                        <thead>
+                            <tr><th scope="col">Category</th><th scope="col">Amount</th><th scope="col">Share</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($breakdown as $row)
+                                <tr>
+                                    <th scope="row">{{ $row['name'] }}</th>
+                                    <td>{{ $symbol }}{{ number_format($row['total'], 2) }}</td>
+                                    <td>{{ number_format($row['share'], 1) }}%</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
                 @endif
             </section>
 
@@ -99,8 +140,30 @@
                 <p class="mt-1 text-[13px] text-ink-muted">Income and expenses side by side.</p>
 
                 <div class="mt-6 h-[280px]">
-                    <canvas data-chart-config="{{ json_encode($trendConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}" data-currency-symbol="{{ $symbol }}"></canvas>
+                    <canvas
+                        role="img"
+                        aria-label="Income and expenses over the last six months"
+                        aria-describedby="reports-cash-flow-data"
+                        data-chart-config="{{ json_encode($trendConfig, JSON_HEX_APOS | JSON_HEX_QUOT) }}"
+                        data-currency-symbol="{{ $symbol }}"
+                    ></canvas>
                 </div>
+
+                <table id="reports-cash-flow-data" class="sr-only">
+                    <caption>Income and expenses over the last six months</caption>
+                    <thead>
+                        <tr><th scope="col">Month</th><th scope="col">Income</th><th scope="col">Expenses</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($trend as $point)
+                            <tr>
+                                <th scope="row">{{ $point['label'] }}</th>
+                                <td>{{ $symbol }}{{ number_format($point['income'], 2) }}</td>
+                                <td>{{ $symbol }}{{ number_format($point['expenses'], 2) }}</td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
             </section>
         </div>
 

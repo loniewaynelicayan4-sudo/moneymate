@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\TransactionType;
 use App\Http\Controllers\Concerns\ResolvesMonth;
+use App\Http\Requests\ExportTransactionsRequest;
 use App\Models\Category;
+use App\Models\User;
+use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use Illuminate\View\View;
@@ -28,60 +30,78 @@ class ReportController extends Controller
         ]);
     }
 
-    public function export(Request $request): StreamedResponse
+    public function export(ExportTransactionsRequest $request): StreamedResponse
     {
         $user = $request->user();
-        $month = $this->resolveMonth($request->query('month'));
+        $range = $request->validated('range', 'month');
 
-        $transactions = $user->transactions()
+        [$start, $end, $periodLabel, $filename] = match ($range) {
+            'all' => [null, null, 'All time', 'moneymate-all.csv'],
+            'custom' => [
+                $request->validated('from'),
+                $request->validated('to'),
+                $request->validated('from').' to '.$request->validated('to'),
+                'moneymate-'.$request->validated('from').'-to-'.$request->validated('to').'.csv',
+            ],
+            default => $this->monthExportDetails($request->validated('month')),
+        };
+
+        $query = $user->transactions()
             ->with('category')
-            ->whereBetween('occurred_on', [
-                $month->copy()->startOfMonth()->toDateString(),
-                $month->copy()->endOfMonth()->toDateString(),
-            ])
+            ->when($start !== null, fn ($query) => $query->whereBetween('occurred_on', [$start, $end]))
             ->orderBy('occurred_on')
-            ->orderBy('id')
-            ->get();
+            ->orderBy('id');
 
-        $filename = 'moneymate-'.$month->format('Y-m').'.csv';
-
-        return response()->streamDownload(function () use ($transactions, $month): void {
+        return response()->streamDownload(function () use ($query, $periodLabel): void {
             $handle = fopen('php://output', 'w');
             fwrite($handle, "\xEF\xBB\xBF");
-            fputcsv($handle, ['Date', 'Type', 'Category', 'Description', 'Amount', 'Currency']);
 
-            foreach ($transactions as $transaction) {
-                fputcsv($handle, [
-                    $transaction->occurred_on->toDateString(),
-                    $transaction->type->label(),
-                    $transaction->category?->name ?? 'Uncategorized',
-                    $this->neutralize((string) $transaction->description),
-                    number_format((float) $transaction->amount, 2, '.', ''),
-                    $transaction->currency,
-                ]);
+            try {
+                fputcsv($handle, ['Date', 'Type', 'Category', 'Description', 'Amount', 'Currency']);
+
+                foreach ($query->lazy() as $transaction) {
+                    fputcsv($handle, [
+                        $transaction->occurred_on->toDateString(),
+                        $transaction->type->label(),
+                        $this->neutralize($transaction->category?->name ?? 'Uncategorized'),
+                        $transaction->is_private
+                            ? 'Private transaction'
+                            : $this->neutralize((string) $transaction->description),
+                        number_format((float) $transaction->amount, 2, '.', ''),
+                        $transaction->currency,
+                    ]);
+                }
+
+                fputcsv($handle, []);
+                fputcsv($handle, ['Period', $periodLabel]);
+            } finally {
+                fclose($handle);
             }
-
-            fputcsv($handle, []);
-            fputcsv($handle, ['Month', $month->format('F Y')]);
-            fclose($handle);
         }, $filename, ['Content-Type' => 'text/csv']);
+    }
+
+    /**
+     * @return array{0: string, 1: string, 2: string, 3: string}
+     */
+    private function monthExportDetails(?string $month): array
+    {
+        $resolved = $this->resolveMonth($month);
+        $key = $resolved->format('Y-m');
+
+        return [
+            $resolved->copy()->startOfMonth()->toDateString(),
+            $resolved->copy()->endOfMonth()->toDateString(),
+            $resolved->format('F Y'),
+            'moneymate-'.$key.'.csv',
+        ];
     }
 
     /**
      * @return Collection<int, array{name: string, color: string, total: float, count: int, share: float}>
      */
-    private function expenseBreakdown($user, $month): Collection
+    private function expenseBreakdown(User $user, CarbonInterface $month): Collection
     {
-        $rows = $user->transactions()
-            ->ofType(TransactionType::Expense)
-            ->whereBetween('occurred_on', [
-                $month->copy()->startOfMonth()->toDateString(),
-                $month->copy()->endOfMonth()->toDateString(),
-            ])
-            ->selectRaw('category_id, SUM(amount) as total, COUNT(*) as aggregate')
-            ->groupBy('category_id')
-            ->orderByDesc('total')
-            ->get();
+        $rows = $user->categoryTotalsForMonth($month);
 
         $categories = Category::query()
             ->whereIn('id', $rows->pluck('category_id')->filter())
@@ -105,10 +125,10 @@ class ReportController extends Controller
     }
 
     /**
-     * Prevent spreadsheet formula injection in exported cells.
+     * Prevent spreadsheet formula injection in exported text cells.
      */
     private function neutralize(string $value): string
     {
-        return preg_match('/^[=+\-@\t\r]/', $value) === 1 ? "'".$value : $value;
+        return preg_match('/^\s*[=+\-@]/', $value) === 1 ? "'".$value : $value;
     }
 }

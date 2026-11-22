@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\TransactionType;
+use App\Models\Budget;
+use App\Models\Transaction;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -50,12 +53,25 @@ class ProfileTest extends TestCase
     public function test_account_can_be_deleted_with_the_correct_password(): void
     {
         $user = User::factory()->create(['password' => 'password']);
+        $transaction = Transaction::factory()->for($user)->create();
+        $category = $user->categories()->create([
+            'name' => 'Rent',
+            'type' => TransactionType::Expense,
+        ]);
+        $budget = Budget::factory()->for($user)->for($category)->create();
+        $user->setting();
+        $originalEmail = $user->email;
 
         $this->actingAs($user)
             ->delete(route('profile.destroy'), ['password' => 'password'])
             ->assertRedirect(route('login'));
 
         $this->assertSoftDeleted($user);
+        $this->assertSoftDeleted($transaction);
+        $this->assertSoftDeleted($category);
+        $this->assertDatabaseMissing('budgets', ['id' => $budget->id]);
+        $this->assertDatabaseMissing('user_settings', ['user_id' => $user->id]);
+        $this->assertNotSame($originalEmail, $user->withTrashed()->find($user->id)->email);
         $this->assertGuest();
     }
 
@@ -64,8 +80,12 @@ class ProfileTest extends TestCase
         $user = User::factory()->create(['password' => 'password']);
 
         $this->actingAs($user)
+            ->followingRedirects()
+            ->from(route('profile.edit'))
             ->delete(route('profile.destroy'), ['password' => 'wrong-password'])
-            ->assertSessionHasErrors('password');
+            ->assertOk()
+            ->assertSee('id="delete-profile-dialog" open', false)
+            ->assertSee('Your password is incorrect.');
 
         $this->assertNotSoftDeleted($user);
     }

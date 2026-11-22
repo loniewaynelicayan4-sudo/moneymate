@@ -96,11 +96,13 @@
             <p class="mt-3 text-[32px] font-bold leading-none tracking-tight text-success" data-balance-preview data-current-balance="{{ $currentBalance }}" data-currency-symbol="{{ $symbol }}">
                 {{ $symbol }}{{ number_format($currentBalance, 2) }}
             </p>
-            <p class="mt-2 text-[13px] text-ink-muted">Based on your current balance and the amount above.</p>
+            <p class="mt-2 text-[13px] text-ink-muted">
+                Projected as of {{ $setting->formattedDate($previewDate) }} using the amount above.
+            </p>
 
             <div class="mt-5 space-y-2 border-t border-line pt-4 text-[13px]">
                 <div class="flex items-center justify-between">
-                    <span class="text-ink-soft">Current balance</span>
+                    <span class="text-ink-soft">Balance as of {{ $setting->formattedDate($previewDate) }}</span>
                     <span class="font-semibold text-ink">{{ $symbol }}{{ number_format($currentBalance, 2) }}</span>
                 </div>
                 <div class="flex items-center justify-between">

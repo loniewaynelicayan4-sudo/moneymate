@@ -25,6 +25,7 @@ function initCharts() {
         const symbol = canvas.dataset.currencySymbol ?? '₱';
         const format = currencyFormatter(symbol);
         const isDoughnut = config.type === 'doughnut';
+        const legendOptions = config.options?.plugins?.legend ?? {};
 
         config.options = {
             responsive: true,
@@ -32,8 +33,9 @@ function initCharts() {
             ...config.options,
             plugins: {
                 legend: {
-                    display: isDoughnut,
-                    position: 'bottom',
+                    ...legendOptions,
+                    display: legendOptions.display ?? isDoughnut,
+                    position: legendOptions.position ?? 'bottom',
                     labels: {
                         usePointStyle: true,
                         boxWidth: 8,
@@ -41,6 +43,7 @@ function initCharts() {
                         padding: 16,
                         color: '#50617B',
                         font: { family: 'Inter', size: 12 },
+                        ...(legendOptions.labels ?? {}),
                     },
                 },
                 tooltip: {
@@ -102,13 +105,16 @@ function initDialogs() {
 
 function initToasts() {
     document.querySelectorAll('[data-toast]').forEach((toast) => {
+        let timeout;
+
         const dismiss = () => {
+            window.clearTimeout(timeout);
             toast.classList.add('opacity-0', 'translate-y-2');
             window.setTimeout(() => toast.remove(), 200);
         };
 
         toast.querySelector('[data-toast-close]')?.addEventListener('click', dismiss);
-        window.setTimeout(dismiss, 5000);
+        timeout = window.setTimeout(dismiss, 5000);
     });
 }
 
@@ -182,23 +188,27 @@ function initCategoryFilter() {
         return;
     }
 
+    const selections = new Map();
+    let currentType = document.querySelector('[data-type-input]:checked')?.value ?? 'expense';
+
     const filter = () => {
+        if (select.value !== '') {
+            selections.set(currentType, select.value);
+        }
+
         const type = document.querySelector('[data-type-input]:checked')?.value ?? 'expense';
-        let selectionVisible = false;
 
         select.querySelectorAll('option[data-type]').forEach((option) => {
             const matches = option.dataset.type === type;
             option.hidden = !matches;
             option.disabled = !matches;
-
-            if (matches && option.selected) {
-                selectionVisible = true;
-            }
         });
 
-        if (!selectionVisible) {
-            select.value = '';
-        }
+        const remembered = selections.get(type);
+        const optionExists = remembered && [...select.options].some((option) => option.value === remembered && !option.disabled);
+
+        select.value = optionExists ? remembered : '';
+        currentType = type;
     };
 
     typeInputs.forEach((input) => input.addEventListener('change', filter));
