@@ -181,6 +181,68 @@ class InsightTest extends TestCase
         $this->assertSame('danger', $notification->severity());
     }
 
+    public function test_new_scheduled_insights_show_an_in_app_toast_once(): void
+    {
+        $user = $this->userWithBalance(20000);
+        $user->setting()->update(['notifications_seen_at' => now()->subDay()]);
+        $category = Category::factory()->expense()->create();
+
+        Budget::factory()->for($user)->for($category)->create([
+            'amount' => 5000,
+            'month' => now()->startOfMonth()->toDateString(),
+        ]);
+
+        Transaction::factory()->for($user)->create([
+            'category_id' => $category->id,
+            'type' => TransactionType::Expense,
+            'amount' => 500,
+            'occurred_on' => now()->toDateString(),
+        ]);
+
+        $this->artisan('insights:generate-budget-insights')->assertSuccessful();
+
+        $this->actingAs($user)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('1 new budget insight is ready.');
+
+        $this->actingAs($user->fresh())
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertDontSee('1 new budget insight is ready.');
+    }
+
+    public function test_the_insight_toast_is_suppressed_on_the_notifications_page(): void
+    {
+        $user = $this->userWithBalance(20000);
+        $user->setting()->update(['notifications_seen_at' => now()->subDay()]);
+        $category = Category::factory()->expense()->create();
+
+        Budget::factory()->for($user)->for($category)->create([
+            'amount' => 5000,
+            'month' => now()->startOfMonth()->toDateString(),
+        ]);
+
+        Transaction::factory()->for($user)->create([
+            'category_id' => $category->id,
+            'type' => TransactionType::Expense,
+            'amount' => 500,
+            'occurred_on' => now()->toDateString(),
+        ]);
+
+        $this->artisan('insights:generate-budget-insights')->assertSuccessful();
+
+        $this->actingAs($user)
+            ->get(route('notifications.index'))
+            ->assertOk()
+            ->assertDontSee('new budget insight');
+
+        $this->assertNotSame(
+            now()->subDay()->toDateTimeString(),
+            $user->setting()->fresh()->notifications_seen_at?->toDateTimeString(),
+        );
+    }
+
     private function userWithBalance(float $balance): User
     {
         $user = User::factory()->create();

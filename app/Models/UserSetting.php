@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
     'timezone',
     'weekly_summary_enabled',
     'two_step_enabled',
+    'notifications_seen_at',
     'opening_balance',
     'opening_balance_date',
 ])]
@@ -47,6 +48,7 @@ class UserSetting extends Model
         return [
             'weekly_summary_enabled' => 'boolean',
             'two_step_enabled' => 'boolean',
+            'notifications_seen_at' => 'datetime',
             'opening_balance' => 'decimal:2',
             'opening_balance_date' => 'date',
         ];

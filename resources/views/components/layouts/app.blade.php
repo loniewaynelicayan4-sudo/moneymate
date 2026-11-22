@@ -202,6 +202,16 @@
                 <x-icon name="x" class="size-4" />
             </button>
         </div>
+    @elseif ($notificationToast ?? null)
+        <div data-toast role="status" aria-live="polite" class="fixed right-6 top-6 z-50 flex items-center gap-3 rounded-2xl border border-brand/20 bg-brand-tint px-5 py-4 text-sm font-semibold text-brand shadow-lg transition duration-200">
+            <span class="grid size-6 place-items-center rounded-full bg-brand text-white">
+                <x-icon name="bell" class="size-4" />
+            </span>
+            <span>{{ $notificationToast }}</span>
+            <button type="button" data-toast-close class="ml-2 text-brand/70 hover:text-brand" aria-label="Dismiss">
+                <x-icon name="x" class="size-4" />
+            </button>
+        </div>
     @endif
 
     @stack('scripts')
