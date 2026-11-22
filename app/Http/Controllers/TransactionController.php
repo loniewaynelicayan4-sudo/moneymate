@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\TransactionType;
+use App\Http\Controllers\Concerns\EvaluatesTransactionAlerts;
 use App\Http\Controllers\Concerns\ResolvesMonth;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Models\Category;
@@ -14,7 +15,7 @@ use Illuminate\View\View;
 
 class TransactionController extends Controller
 {
-    use ResolvesMonth;
+    use EvaluatesTransactionAlerts, ResolvesMonth;
 
     public function index(Request $request): View
     {
@@ -75,9 +76,14 @@ class TransactionController extends Controller
             'is_private' => $request->boolean('is_private'),
         ]);
 
+        $alertCount = $this->sendTransactionAlerts($request->user(), $transaction);
+        $status = $alertCount > 0
+            ? 'Transaction saved. '.$alertCount.' new notification'.($alertCount === 1 ? '' : 's').'.'
+            : 'Transaction saved.';
+
         return redirect()
             ->route('transactions.index', ['month' => $transaction->occurred_on->format('Y-m')])
-            ->with('status', 'Transaction saved.')
+            ->with('status', $status)
             ->with('highlight', $transaction->id);
     }
 

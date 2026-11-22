@@ -117,6 +117,31 @@
         </form>
 
         <section class="card p-6">
+            <h2 class="text-xl font-bold text-ink">Connected accounts</h2>
+            <p class="mt-1 text-[13px] text-ink-muted">Link Google now so future calendar and contact features can be enabled later.</p>
+
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <p class="text-[15px] font-semibold text-ink">Google</p>
+                    @if ($googleAccount)
+                        <p class="text-[13px] text-ink-muted">Connected as {{ $googleAccount->email }}</p>
+                    @else
+                        <p class="text-[13px] text-ink-muted">Not connected yet.</p>
+                    @endif
+                </div>
+
+                @if ($googleAccount)
+                    <form method="POST" action="{{ route('google.disconnect') }}">
+                        @csrf
+                        <button type="submit" class="btn-ghost">Disconnect</button>
+                    </form>
+                @else
+                    <a href="{{ route('google.redirect') }}" class="btn-ghost">Connect Google</a>
+                @endif
+            </div>
+        </section>
+
+        <section class="card p-6">
             <h2 class="text-xl font-bold text-ink">Security</h2>
 
             <div class="mt-5 divide-y divide-line">

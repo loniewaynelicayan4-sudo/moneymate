@@ -13,6 +13,7 @@ class SettingsController extends Controller
     {
         return view('settings.edit', [
             'setting' => $request->user()->setting(),
+            'googleAccount' => $request->user()->googleAccount,
         ]);
     }
 

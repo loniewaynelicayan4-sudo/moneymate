@@ -101,9 +101,49 @@
                 </div>
 
                 <div class="flex items-center gap-4">
-                    <a href="{{ route('settings.edit') }}" class="grid size-[38px] place-items-center rounded-full border border-line text-ink-soft transition hover:bg-subtle" aria-label="Notification settings">
-                        <x-icon name="bell" class="size-[21px]" />
-                    </a>
+                    <details class="relative" data-user-menu>
+                        <summary class="relative grid size-[38px] cursor-pointer list-none place-items-center rounded-full border border-line text-ink-soft transition hover:bg-subtle [&::-webkit-details-marker]:hidden" aria-label="Notifications">
+                            <x-icon name="bell" class="size-[21px]" />
+                            @if ($unreadNotificationsCount > 0)
+                                <span class="absolute -right-1 -top-1 grid min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold leading-[18px] text-white">
+                                    {{ $unreadNotificationsCount > 9 ? '9+' : $unreadNotificationsCount }}
+                                </span>
+                            @endif
+                        </summary>
+
+                        <div class="absolute right-0 top-[calc(100%+12px)] z-40 w-[340px] max-w-[calc(100vw-3rem)] rounded-2xl border border-line bg-surface p-2 shadow-xl">
+                            <div class="flex items-center justify-between border-b border-line px-3 pb-2 pt-2">
+                                <p class="text-sm font-bold text-ink">Notifications</p>
+
+                                @if ($unreadNotificationsCount > 0)
+                                    <form method="POST" action="{{ route('notifications.read-all') }}">
+                                        @csrf
+                                        <button type="submit" class="text-[12px] font-semibold text-brand hover:underline">Mark all read</button>
+                                    </form>
+                                @endif
+                            </div>
+
+                            @forelse ($unreadNotifications as $notification)
+                                <div class="rounded-xl px-3 py-2.5 transition hover:bg-subtle">
+                                    <a href="{{ $notification->url() ?? route('notifications.index') }}" class="block">
+                                        <p class="text-[13px] font-semibold text-ink">{{ $notification->title() }}</p>
+                                        <p class="mt-0.5 line-clamp-2 text-[12px] text-ink-muted">{{ $notification->message() }}</p>
+                                        <p class="mt-1 text-[11px] text-ink-muted">{{ $notification->created_at?->diffForHumans() }}</p>
+                                    </a>
+                                    <form method="POST" action="{{ route('notifications.read', $notification) }}" class="mt-1">
+                                        @csrf
+                                        <button type="submit" class="text-[11px] font-semibold text-brand hover:underline">Mark as read</button>
+                                    </form>
+                                </div>
+                            @empty
+                                <p class="px-3 py-6 text-center text-[13px] text-ink-muted">You're all caught up.</p>
+                            @endforelse
+
+                            <div class="mt-1 border-t border-line px-3 py-2">
+                                <a href="{{ route('notifications.index') }}" class="block text-center text-[13px] font-semibold text-brand hover:underline">View all notifications</a>
+                            </div>
+                        </div>
+                    </details>
                     <details class="relative" data-user-menu>
                         <summary class="grid size-[38px] cursor-pointer list-none place-items-center rounded-full bg-brand-tint text-sm font-bold text-brand transition hover:bg-brand hover:text-white [&::-webkit-details-marker]:hidden" aria-label="Open account menu">
                             {{ $user->initials() }}

@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -51,6 +52,16 @@ class User extends Authenticatable
     public function budgets(): HasMany
     {
         return $this->hasMany(Budget::class);
+    }
+
+    public function notifications(): MorphMany
+    {
+        return $this->morphMany(DatabaseNotification::class, 'notifiable')->latest();
+    }
+
+    public function googleAccount(): HasOne
+    {
+        return $this->hasOne(UserGoogleAccount::class);
     }
 
     public function setting(): UserSetting
@@ -140,10 +151,10 @@ class User extends Authenticatable
 
         $query = $this->transactions()
             ->when($except !== null, fn ($query) => $query->whereKeyNot($except->getKey()))
-            ->where('occurred_on', '<=', $date->toDateString());
+            ->where('occurred_on', '<=', $date->copy()->endOfDay());
 
         if ($setting->opening_balance_date !== null) {
-            $query->where('occurred_on', '>=', $setting->opening_balance_date->toDateString());
+            $query->where('occurred_on', '>=', $setting->opening_balance_date->copy()->startOfDay());
         }
 
         $sums = $query
