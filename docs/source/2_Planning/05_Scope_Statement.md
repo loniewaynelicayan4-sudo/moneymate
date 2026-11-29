@@ -2,8 +2,8 @@
 title: Scope Statement
 project: MoneyMate
 author: To be decided
-version: 1.1
-date: 2026-11-22
+version: 1.2
+date: 2026-11-29
 status: Draft
 ---
 # Project Summary and Justification
@@ -14,7 +14,7 @@ The project is justified because a single record gives faster totals and earlier
 
 # Product Characteristics and Requirements
 
-1. The application runs on PHP 8.3 or later with Laravel 13.17 and MySQL on Laragon at http://moneymate.localhost.
+1. The application runs on PHP 8.4.1 or later with Laravel 13.17 and MySQL on Laragon at http://moneymate.localhost.
 2. Authentication supports registration, login, logout, password reset, and Google sign-in.
 3. Transactions record type, amount, currency, date, category, and description, and can be filtered.
 4. Categories support system records and user records with a name, type, color, and icon.
@@ -74,3 +74,4 @@ Product Deliverables:
 |---|---|---|---|
 | 1.0 | 2026-11-22 | First draft of the MoneyMate scope statement | To be decided |
 | 1.1 | 2026-11-22 | Added scheduled command scope, recurrence detail, and the one-line procurement and contract-closeout omission notes | To be decided |
+| 1.2 | 2026-11-29 | Updated the PHP version in the product characteristics | To be decided |

@@ -2,8 +2,8 @@
 title: Technical Design Document
 project: MoneyMate
 author: To be decided
-version: 1.1
-date: 2026-11-22
+version: 1.2
+date: 2026-11-29
 status: Draft
 ---
 # Overview
@@ -62,7 +62,7 @@ Google routes are limited to six requests per minute. Form requests validate inp
 
 | Area | Technology |
 |---|---|
-| Language and framework | PHP 8.3 or later, Laravel 13.17 |
+| Language and framework | PHP 8.4.1 or later, Laravel 13.17 |
 | Templates | Blade |
 | Scripts | Vanilla JavaScript ES modules |
 | Styling | Tailwind CSS version 4 |
@@ -86,3 +86,4 @@ Database-backed sessions, cache, and queue were used so the application does not
 |---|---|---|---|
 | 1.0 | 2026-11-22 | First draft of the MoneyMate technical design | To be decided |
 | 1.1 | 2026-11-22 | Documented the three scheduled Artisan commands and their timings | To be decided |
+| 1.2 | 2026-11-29 | Updated the technology table to match the Composer PHP constraint | To be decided |

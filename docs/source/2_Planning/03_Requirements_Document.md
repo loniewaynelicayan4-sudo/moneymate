@@ -2,8 +2,8 @@
 title: Requirements Document
 project: MoneyMate
 author: To be decided
-version: 1.1
-date: 2026-11-22
+version: 1.2
+date: 2026-11-29
 status: Draft
 ---
 # Purpose
@@ -41,7 +41,7 @@ A change to a requirement is recorded in a change request. The project manager d
 | FR-19 | The system warns when spending passes a category budget. | Functional | Medium | TransactionAlertEvaluator | Planned |
 | FR-20 | Scheduled commands generate insights daily, post due recurring transactions hourly, and queue weekly summaries every Monday. | Functional | High | routes/console.php | Planned |
 | NFR-01 | Each user can see and change only their own records. | Non-functional | High | Policies on five models | Planned |
-| NFR-02 | The application runs on PHP 8.3 or later with Laravel 13.17. | Non-functional | High | composer.json | Planned |
+| NFR-02 | The application runs on PHP 8.4.1 or later with Laravel 13.17. | Non-functional | High | composer.json | Planned |
 | NFR-03 | The application uses MySQL through the local Laragon environment. | Non-functional | High | .env.example | Planned |
 | NFR-04 | Google sign-in and sync routes are limited to six requests per minute. | Non-functional | Medium | routes/web.php | Planned |
 | NFR-05 | Input is validated through form requests before it is saved. | Non-functional | High | app/Http/Requests | Planned |
@@ -53,3 +53,4 @@ A change to a requirement is recorded in a change request. The project manager d
 |---|---|---|---|
 | 1.0 | 2026-11-22 | First draft of the MoneyMate requirements | To be decided |
 | 1.1 | 2026-11-22 | Added account deletion, budget-limit warning, and scheduled command requirements from verified code | To be decided |
+| 1.2 | 2026-11-29 | Aligned the PHP requirement with the installed dependency constraint | To be decided |

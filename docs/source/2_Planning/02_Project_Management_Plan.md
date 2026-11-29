@@ -2,8 +2,8 @@
 title: Project Management Plan
 project: MoneyMate
 author: To be decided
-version: 1.1
-date: 2026-11-22
+version: 1.2
+date: 2026-11-29
 status: Draft
 ---
 # Introduction
@@ -36,7 +36,7 @@ Change control requires a written request for any change to scope, time, cost, o
 
 The life cycle model is [To be decided]. The current plan uses a phase-based sequence so that the formal documents can be completed in order. No Scrum folder was created because Scrum is not confirmed.
 
-The tools and technologies are PHP 8.3 or later, Laravel 13.17, Blade templates, vanilla JavaScript modules, Tailwind CSS version 4, Vite version 8, Chart.js version 4.6, and MySQL. The application runs on Laragon at http://moneymate.localhost.
+The tools and technologies are PHP 8.4.1 or later, Laravel 13.17, Blade templates, vanilla JavaScript modules, Tailwind CSS version 4, Vite version 8, Chart.js version 4.6, and MySQL. The application runs on Laragon at http://moneymate.localhost.
 
 Technical documentation standards follow the outlines in tools/docowment. Source documents are Markdown files. Word documents are built from them and are never edited by hand.
 
@@ -62,3 +62,4 @@ The detailed breakdown is in the Cost Estimate and Baseline.
 |---|---|---|---|
 | 1.0 | 2026-11-22 | First draft of the MoneyMate project management plan | To be decided |
 | 1.1 | 2026-11-22 | Recorded that no Scrum folder was created because the methodology is unconfirmed | To be decided |
+| 1.2 | 2026-11-29 | Updated the recorded PHP version to match the repaired local runtime | To be decided |
