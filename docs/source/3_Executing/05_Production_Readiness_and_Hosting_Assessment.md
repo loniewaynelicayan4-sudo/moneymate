@@ -2,7 +2,7 @@
 title: Production Readiness and Hosting Assessment
 project: MoneyMate
 author: To be decided
-version: 1.0
+version: 1.1
 date: 2026-11-30
 status: Final
 ---
@@ -89,10 +89,17 @@ For managed hosting close to zero cost, use Fly.io with a card and its monthly c
 
 # Verification Status
 
-A full run of the 97 test methods was started with PHP 8.5.13. The result will be added to this document when it finishes. An earlier run with PHP 8.3.37 could not start because the installed packages require PHP 8.4.1 or later.
+Two verification runs were attempted on 2026-11-30 with PHP 8.5.13. An earlier attempt with PHP 8.3.37 could not start because the installed packages require PHP 8.4.1 or later.
+
+The first run used the MySQL connection from the local environment. MySQL was not running, so the tests failed with connection refused errors before assertions ran.
+
+The second run forced in-memory SQLite and the other test-driver values from phpunit.xml. It completed all 97 tests. The result was 48 passed, 48 failed, and 1 errored, with 198 assertions in about 6 seconds. Most failures were HTTP 419 responses and missing session error keys, which point to a session or cross-site request forgery state problem in the test setup. One test failed because an expected notification was not found.
+
+The suite is not green in this environment. The earlier claim of 97 passing tests must be re-verified after the test setup issue is resolved.
 
 # Revision History
 
 | Version | Date | Description | Author |
 |---|---|---|---|
 | 1.0 | 2026-11-30 | First production readiness assessment and free hosting comparison | To be decided |
+| 1.1 | 2026-11-30 | Recorded the two verification runs and their results | To be decided |
