@@ -124,3 +124,21 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/phpunit` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+# Project documentation
+
+Formal project documents live flat in `docs/` as markdown and are rendered to
+`.docx` with Pandoc. Do not hand-edit files in `docs/out/`; edit the `.md` source
+and rebuild.
+
+- Entry point: `docs/00_Document_Index.md` (MM-00 to MM-29, lifecycle order).
+- Every document carries YAML front matter (`title`, `subtitle`, `author`, `date`,
+  `doc-id`, `version`, `status`). Pandoc renders the title block from it; keep it current.
+- Build: `powershell -ExecutionPolicy Bypass -File docs/build.ps1`
+- Pandoc 3.14 portable: `%LOCALAPPDATA%\Programs\pandoc\pandoc.exe`
+- Styling template: `docs/_reference.docx` (regenerate with
+  `pandoc -o docs/_reference.docx --print-default-data-file reference.docx`)
+- Template content is adapted from `mirichard/pm-tools-templates` (MIT). Keep
+  `docs/ATTRIBUTION.md` in sync when adding more of their templates.
+- When a project fact changes (date, budget, team, scope), update every document
+  that states it, then rebuild.
