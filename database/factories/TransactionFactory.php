@@ -20,7 +20,7 @@ class TransactionFactory extends Factory
             'type' => TransactionType::Expense,
             'amount' => fake()->randomFloat(2, 50, 5000),
             'currency' => 'PHP',
-            'occurred_on' => now()->subDays(fake()->numberBetween(0, 20))->toDateString(),
+            'occurred_on' => now()->startOfMonth()->addDays(fake()->numberBetween(0, 20))->toDateString(),
             'description' => fake()->sentence(3),
             'is_private' => false,
         ];
