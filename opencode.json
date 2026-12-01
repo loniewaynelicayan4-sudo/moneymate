@@ -4,6 +4,18 @@
       "figma": {
         "type": "remote",
         "url": "https://mcp.figma.com/mcp"
+      },
+      "trello": {
+        "type": "remote",
+        "url": "https://mcp.trello.com/v1"
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {file:~/.config/opencode/github-pat}"
+        }
       }
     }
   }
