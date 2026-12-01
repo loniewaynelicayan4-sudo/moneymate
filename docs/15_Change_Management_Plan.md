@@ -5,281 +5,145 @@ author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-15"
 version: "1.0"
-status: "Draft"
----
-## Document Information
-| Field | Value |
-|-------|-------|
-| **Project Name** | MoneyMate |
-| **Document Version** | 1.0 |
-| **Date** | 2026-12-01 |
-| **Prepared By** | [To be decided] |
-| **Approved By** | [To be decided] |
-| **Next Review Date** | [Date for next review] |
-
-## Executive Summary
-
-### Purpose
-[Briefly describe the purpose of this change management plan and its relationship to the overall project]
-
-### Scope of Change
-[Describe what aspects of the organization will be impacted by this change]
-
-### Change Management Approach
-[High-level description of the change management methodology and approach being used]
-
-## Change Overview
-
-### Current State
-[Describe the current state of the organization, processes, systems, and people that will be affected]
-
-### Future State
-[Describe the desired future state after the change has been implemented]
-
-### Change Impact Summary
-| Impact Area | Current State | Future State | Impact Level (High/Medium/Low) |
-|-------------|---------------|--------------|--------------------------------|
-| Processes | | | |
-| Technology | | | |
-| Organization Structure | | | |
-| Roles & Responsibilities | | | |
-| Skills & Competencies | | | |
-| Culture & Behaviors | | | |
-
-## Stakeholder Analysis
-
-### Stakeholder Groups
-| Stakeholder Group | Size | Impact Level | Influence Level | Readiness for Change | Change Strategy |
-|-------------------|------|--------------|-----------------|---------------------|------------------|
-| [Group 1] | | | | | |
-| [Group 2] | | | | | |
-| [Group 3] | | | | | |
-
-### Key Stakeholders
-| Name | Role | Impact | Influence | Support Level | Engagement Strategy |
-|------|------|--------|-----------|---------------|--------------------|
-| [Name] | | | | | |
-| [Name] | | | | | |
-
-## Change Management Strategy
-
-### Change Management Objectives
-1. [Objective 1 - e.g., Achieve 95% user adoption within 6 months]
-2. [Objective 2 - e.g., Minimize productivity loss during transition]
-3. [Objective 3 - e.g., Ensure sustainable change through training and support]
-
-### Change Management Principles
-- [Principle 1 - e.g., Transparent communication throughout the process]
-- [Principle 2 - e.g., Stakeholder involvement in change design]
-- [Principle 3 - e.g., Phased implementation to manage risk]
-
-### Success Criteria
-| Success Measure | Target | Measurement Method | Responsible Party |
-|-----------------|--------|-------------------|-------------------|
-| [Measure 1] | | | |
-| [Measure 2] | | | |
-| [Measure 3] | | | |
-
-## Change Management Activities
-
-### Phase 1: Preparation and Planning
-| Activity | Description | Owner | Start Date | End Date | Deliverables |
-|----------|-------------|-------|------------|----------|--------------|
-| Change Readiness Assessment | | | | | |
-| Stakeholder Impact Analysis | | | | | |
-| Communication Plan Development | | | | | |
-| Training Needs Analysis | | | | | |
-
-### Phase 2: Implementation
-| Activity | Description | Owner | Start Date | End Date | Deliverables |
-|----------|-------------|-------|------------|----------|--------------|
-| Awareness Building | | | | | |
-| Training Delivery | | | | | |
-| Support System Activation | | | | | |
-| Feedback Collection | | | | | |
-
-### Phase 3: Sustainment
-| Activity | Description | Owner | Start Date | End Date | Deliverables |
-|----------|-------------|-------|------------|----------|--------------|
-| Adoption Monitoring | | | | | |
-| Reinforcement Activities | | | | | |
-| Continuous Improvement | | | | | |
-| Knowledge Transfer | | | | | |
-
-## Communication Strategy
-
-### Communication Objectives
-- [Objective 1 - e.g., Build awareness of the need for change]
-- [Objective 2 - e.g., Generate support and commitment]
-- [Objective 3 - e.g., Provide timely updates on progress]
-
-### Key Messages
-| Audience | Key Message | Delivery Method | Frequency | Owner |
-|----------|-------------|-----------------|-----------|-------|
-| [Audience 1] | | | | |
-| [Audience 2] | | | | |
-| [Audience 3] | | | | |
-
-### Communication Channels
-- [Channel 1 - e.g., Town hall meetings]
-- [Channel 2 - e.g., Email updates]
-- [Channel 3 - e.g., Intranet portal]
-- [Channel 4 - e.g., Team meetings]
-
-## Training and Development
-
-### Training Needs Assessment
-| Role/Group | Current Competency | Required Competency | Gap | Training Approach |
-|------------|--------------------|--------------------|-----|-------------------|
-| [Role 1] | | | | |
-| [Role 2] | | | | |
-| [Role 3] | | | | |
-
-### Training Strategy
-| Training Component | Target Audience | Delivery Method | Duration | Timeline |
-|--------------------|-----------------|-----------------|----------|----------|
-| [Component 1] | | | | |
-| [Component 2] | | | | |
-| [Component 3] | | | | |
-
-### Support Structure
-- **Change Champions**: [Describe role and selection criteria]
-- **Help Desk**: [Describe support structure and escalation process]
-- **Documentation**: [List key support materials and location]
-- **Mentoring/Coaching**: [Describe ongoing support approach]
-
-## Risk Management
-
-### Change-Related Risks
-| Risk | Probability | Impact | Risk Score | Mitigation Strategy | Owner |
-|------|-------------|--------|------------|--------------------|---------|
-| [Risk 1] | | | | | |
-| [Risk 2] | | | | | |
-| [Risk 3] | | | | | |
-
-### Resistance Management
-| Source of Resistance | Reason | Impact | Response Strategy | Owner |
-|---------------------|--------|--------|------------------|---------|
-| [Source 1] | | | | |
-| [Source 2] | | | | |
-
-## Measurement and Monitoring
-
-### Key Performance Indicators (KPIs)
-| KPI | Target | Current Baseline | Measurement Method | Frequency | Owner |
-|-----|--------|------------------|-------------------|-----------|-------|
-| Adoption Rate | | | | | |
-| User Satisfaction | | | | | |
-| Productivity Impact | | | | | |
-| Training Effectiveness | | | | | |
-| Support Ticket Volume | | | | | |
-
-### Reporting Structure
-| Report | Audience | Frequency | Content | Owner |
-|--------|----------|-----------|---------|-------|
-| Change Dashboard | Steering Committee | Weekly | KPI status, issues, risks | |
-| Progress Report | Project Sponsor | Bi-weekly | Activities completed, upcoming milestones | |
-| Stakeholder Update | All Stakeholders | Monthly | High-level progress, success stories | |
-
-## Budget and Resources
-
-### Change Management Budget
-| Category | Budget Allocation | Actual Spend | Variance |
-|----------|-------------------|--------------|----------|
-| Communication | | | |
-| Training Development | | | |
-| Training Delivery | | | |
-| Support Tools | | | |
-| Change Management Team | | | |
-| **Total** | | | |
-
-### Resource Requirements
-| Resource | Role | Time Commitment | Duration |
-|----------|------|-----------------|----------|
-| Change Manager | Lead change activities | Full-time | Project duration |
-| Communications Specialist | Develop and deliver communications | 50% | 6 months |
-| Training Developer | Create training materials | 25% | 3 months |
-| Change Champions | Support adoption in their areas | 10% | 9 months |
-
-## Timeline and Milestones
-
-### Key Milestones
-| Milestone | Target Date | Status | Notes |
-|-----------|-------------|--------|---------|
-| Change Readiness Assessment Complete | | | |
-| Communication Plan Approved | | | |
-| Training Materials Developed | | | |
-| Pilot Group Training Complete | | | |
-| Full Rollout Complete | | | |
-| Adoption Target Achieved | | | |
-
-### Dependencies
-- [Dependency 1 - e.g., System testing completion]
-- [Dependency 2 - e.g., Organizational restructure approval]
-- [Dependency 3 - e.g., Training facility availability]
-
-## Governance and Decision Making
-
-### Change Control Board
-| Role | Name | Responsibilities |
-|------|------|------------------|
-| Chair | | Overall change approval and direction |
-| Sponsor | | Business case and resource approval |
-| Project Manager | | Implementation coordination |
-| Change Manager | | Change strategy and execution |
-| Business Representative | | User perspective and requirements |
-
-### Decision Framework
-| Decision Type | Decision Maker | Escalation Path | Timeline |
-|---------------|----------------|-----------------|----------|
-| Change approach modifications | Change Manager | Project Manager | 2 days |
-| Resource allocation changes | Project Manager | Project Sponsor | 5 days |
-| Scope changes | Project Sponsor | Steering Committee | 10 days |
-
-## Lessons Learned and Continuous Improvement
-
-### Lessons Learned Process
-1. **Collection**: Regular feedback sessions and retrospectives
-2. **Analysis**: Identify patterns and root causes
-3. **Documentation**: Capture lessons in project knowledge base
-4. **Application**: Implement improvements in subsequent phases
-5. **Sharing**: Communicate lessons to other projects
-
-### Continuous Improvement Approach
-- Monthly review of change metrics and stakeholder feedback
-- Quarterly assessment of change management effectiveness
-- Adjustment of strategies based on lessons learned
-- Integration of best practices from industry and organization
-
-## Appendices
-
-### Appendix A: Stakeholder Register
-[Detailed stakeholder information and contact details]
-
-### Appendix B: Communication Templates
-[Standard communication templates and messaging]
-
-### Appendix C: Training Materials
-[Links to or copies of training materials]
-
-### Appendix D: Change Readiness Assessment Results
-[Detailed assessment findings and analysis]
-
-### Appendix E: Risk Register
-[Detailed change-related risk register]
-
+status: "Final"
 ---
 
-**Instructions for Use:**
-1. Replace all bracketed placeholders with project-specific information
-2. Customize sections based on the complexity and scope of your change
-3. Remove sections that are not applicable to your project
-4. Ensure alignment with overall project management plan
-5. Regular updates throughout the project lifecycle
-6. Use this template in conjunction with other Traditional planning documents
+## 1. Purpose
 
-**Related Templates:**
-- [Stakeholder Register Template](../../../../../stakeholder/project-lifecycle/01-initiation/stakeholder-analysis/stakeholder-register-template.md)
-- [Communication Plan Template](communication_plan_template.md)
-- [Risk Register Template](risk_register_template.md)
-- [Training Needs and Delivery Plan](#training-and-development)
+This plan covers the people side of MoneyMate: how students move from scattered notes and spreadsheets to one shared application, and how the team manages that transition. It is separate from project change control, which handles changes to scope, schedule, cost, or quality through MM-21.
+
+In short: MM-15 manages adoption; MM-21 manages baseline changes.
+
+## 2. Current and Future State
+
+### 2.1 Current state
+
+Students record income and expenses in notebooks, phone notes, or spreadsheets. Each method is separate, totals are rebuilt by hand, categories are inconsistent, and overspending is noticed late. There is no reliable monthly view and no alert when a budget is crossed.
+
+### 2.2 Future state
+
+Each student has one private MoneyMate account. Every income and expense is recorded once, the balance updates automatically, categories are consistent, budgets and savings goals are visible, and alerts and reports show where the money goes.
+
+### 2.3 Gap
+
+The gap is not only technical. Students must trust the application, learn where to record a transaction, and change the habit of using a separate spreadsheet. Adoption depends on a simple first-use experience and a short demonstration.
+
+## 3. Change Impact
+
+| Area | Impact | Who is affected |
+|---|---|---|
+| Daily habit | Record every transaction in MoneyMate instead of a notebook | Student users |
+| Accuracy | Totals and reports replace manual calculation | Student users |
+| Visibility | Budgets and alerts make overspending visible earlier | Student users |
+| Support | A maintainer must keep the local environment and scheduled jobs running | Future maintainer |
+| Process | Defects and tests are tracked on the board | Project team |
+| Documentation | A complete Word document set must be maintained | Project team |
+
+## 4. Stakeholders
+
+| Group | Role in the change | Interest | Influence |
+|---|---|---|---|
+| Student users | Adopt the application | High | Low |
+| Student User Representative (Joie Velasco) | Voice of the user in reviews | High | Low |
+| Project Sponsor (Course Instructor / Faculty Adviser) | Approves adoption and acceptance | High | High |
+| Project Manager (Lonie Wayne Licayan) | Plans and drives the transition | High | High |
+| Backend Developer (Shem Casul) | Builds the reliable record | High | High |
+| UI/UX Designer (Thomas Bandoy) | Makes the first use simple | High | High |
+| QA / Tester (John Kieth Fetiluna) | Proves the change works | High | Medium |
+| Future maintainer | Keeps the service running | Medium | Low |
+
+## 5. Strategy and Objectives
+
+1. Make the first transaction easy: a new user records income or an expense within two minutes without help.
+2. Make the value visible: the dashboard shows the month's income, expenses, and balance immediately after the first entry.
+3. Build trust: totals match the transaction list and a user cannot see another user's data.
+4. Reduce effort: categories, recurring entries, and reports remove repeated manual work.
+5. Support the transition: a short guide and a live demonstration at handover.
+
+## 6. Change Activities by Phase
+
+### 6.1 Preparation (2026-11-22 to 2026-12-07)
+
+- Confirm the user need with the student representative.
+- Agree the screen inventory and the first-use path.
+- Write the onboarding steps and the acceptance criteria.
+- Baseline the requirements in MM-05.
+
+### 6.2 Implementation (2026-12-02 to 2026-12-28)
+
+- Build and test the main flows.
+- Run design reviews with the student representative.
+- Fix usability defects found during testing.
+- Demonstrate the working application at each milestone.
+
+### 6.3 Sustainment (2026-12-28 to 2026-12-31)
+
+- Hand over the application, database, documents, and support notes.
+- Train the maintainer on setup, backup, scheduler, and mail settings.
+- Obtain formal acceptance from the sponsor.
+- Record lessons in MM-28.
+
+## 7. Communication
+
+The communication approach is defined in MM-14. Key messages:
+
+- MoneyMate gives you one private record of your money.
+- Your totals and reports are calculated for you.
+- Your data is yours; no other user can see it.
+- Report a confusing screen and it will be reviewed.
+
+## 8. Training and Support
+
+| Audience | Need | Method |
+|---|---|---|
+| Student users | Record a transaction, set a budget, read the dashboard | Short guide and live demonstration |
+| Student representative | Run acceptance scenarios | Guided walkthrough before UAT |
+| Future maintainer | Start the app, run migrations, run scheduler and queue, back up the database | Handover session and written steps |
+| Project team | Use the board and document build | Onboarding in MM-11 |
+
+## 9. Resistance and Risk
+
+| Concern | Response |
+|---|---|
+| "I already have a spreadsheet" | Show that import-free recording is faster and totals are automatic |
+| "I do not trust the balance" | Compare the balance with the transaction list in front of the user |
+| "The screen is confusing" | Log the issue, review it with the designer, and fix the click target or label |
+| "I will forget to record" | Use recurring entries and the weekly summary to prompt the habit |
+
+Change-related risks are recorded in MM-13.
+
+## 10. Measures of Success
+
+| Measure | Target |
+|---|---|
+| Task completion | A first-time user records a transaction without help |
+| Accuracy | Dashboard, report, and CSV totals match the transaction list |
+| Privacy | No cross-user access in testing |
+| Adoption | Student representative completes the acceptance scenarios |
+| Defects | No high-priority UI defect open at handover |
+| Support | Maintainer can start and back up the application from the written steps |
+
+## 11. Budget and Resources
+
+The change activities use existing team time and the approved project budget of PHP 64,000. No paid training, licence, or external consultant is included. The main cost is the team's hours for design review, testing, documentation, and the handover session.
+
+## 12. Timeline
+
+| Milestone | Date | Change outcome |
+|---|---|---|
+| Requirements approved | 2026-12-01 | User need and acceptance criteria agreed |
+| Design complete | 2026-12-07 | Screen inventory and first-use path agreed |
+| Core features complete | 2026-12-18 | A user can record and review transactions |
+| All features complete | 2026-12-28 | Budgets, goals, alerts, and reports available |
+| Testing complete | 2026-12-30 | Usability defects fixed and retested |
+| Handover | 2026-12-31 | Maintainer trained and sponsor accepts |
+
+## 13. Governance
+
+The Project Manager owns this plan. The sponsor approves adoption at each milestone. Baseline changes follow MM-21. The team reviews adoption evidence at the weekly meeting and records decisions in the board.
+
+## Revision History
+
+| Version | Date | Description | Author |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Change management plan completed with adoption strategy, activities, and measures | Lonie Wayne Licayan |

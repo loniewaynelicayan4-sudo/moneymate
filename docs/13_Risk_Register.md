@@ -5,292 +5,88 @@ author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-13"
 version: "1.0"
-status: "Draft"
----
-## Document Control Information
-**Project/Program Name:** *MoneyMate*  
-**Document Version:** *1.0*  
-**Prepared By:** *[MoneyMate Project Team]*  
-**Preparation Date:** *2026-12-01*  
-**Last Updated By:** *[MoneyMate Project Team]*  
-**Last Revision Date:** *2026-12-01*  
-
+status: "Final"
 ---
 
-## Table of Contents
-1. [Risk Management Approach](#1-risk-management-approach)
-2. [Risk Identification and Categorization](#2-risk-identification-and-categorization)
-3. [Risk Assessment](#3-risk-assessment)
-4. [Risk Response Planning](#4-risk-response-planning)
-5. [Risk Monitoring and Control](#5-risk-monitoring-and-control)
-6. [Risk Register](#6-risk-register)
-7. [Risk History Log](#7-risk-history-log)
-8. [Approval](#8-approval)
+## 1. Purpose
 
----
+This register records every known risk to MoneyMate, the assessment of each risk, the planned response, the owner, and the current status. It is the working risk list for the project and is reviewed every Friday by the Project Manager.
 
-## 1. Risk Management Approach
+The assessment method and scales are defined in MM-12.
 
-### 1.1 Risk Management Process Overview
-*Briefly describe the risk management approach for the project, including how risks will be identified, analyzed, responded to, and monitored.*
+## 2. Register Conventions
 
-*Example: This project follows a proactive risk management approach adapted to the organization’s approved risk policy. Risks will be identified through team brainstorming sessions, stakeholder interviews, expert judgment, and lessons learned from similar projects. Risks will be analyzed quantitatively and qualitatively, with appropriate response strategies developed for each. Key risks will be monitored at weekly status meetings, with the full Risk Register reviewed monthly by the Project Steering Committee.*
+- **ID** — `R-NN`, assigned in order of entry.
+- **Score** — probability × impact on a 1–5 scale.
+- **Priority** — Critical (20–25), High (12–19), Medium (6–11), Low (2–5).
+- **Status** — Open, Monitoring, Mitigated, Realised, Closed.
+- **Owner** — the person accountable for the response, not the person who noticed the risk.
 
-### 1.2 Roles and Responsibilities
+## 3. Risk Register
 
-*Define who is responsible for various risk management activities.*
+| ID | Risk | Category | P | I | Score | Priority | Owner | Response | Trigger | Status |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R-01 | Google OAuth credentials are not available before the integration test | INT | 4 | 4 | 16 | High | Shem Casul | Build and test with mocks; record the limitation; retest live when credentials arrive | Credentials still missing on 2026-12-21 | Open |
+| R-02 | Dashboard, report, or chart totals disagree with the transaction list | DAT | 4 | 4 | 16 | High | Shem Casul | Add automated total checks; compare report and CSV figures before acceptance | Any totals mismatch in testing | Open |
+| R-03 | A signed-in user can read or change another user's record | DAT | 4 | 5 | 20 | Critical | Shem Casul | Apply policies to every model; test cross-user access on every high-priority feature | A policy test fails or a query lacks a user scope | Open |
+| R-04 | Scheduled recurring postings, daily insights, or weekly mail do not run | TEC | 3 | 4 | 12 | High | Shem Casul | Run the scheduler and queue worker in testing; add a command test | No posted entry or mail after a scheduled run | Open |
+| R-05 | Open UI defects remain at handover | QUA | 4 | 3 | 12 | High | Thomas Bandoy / John Kieth Fetiluna | Triage the Document bugs card; fix and retest every open item | Any unfixed high-severity UI defect on 2026-12-28 | Open |
+| R-06 | Backend capacity is overloaded near the deadline | RES | 3 | 4 | 12 | High | Lonie Wayne Licayan | Protect backend time; route documentation, visual review, and evidence checks to other members | Backend tasks behind by more than two days | Monitoring |
+| R-07 | Validation gaps allow bad amounts, dates, or categories | QUA | 4 | 3 | 12 | High | John Kieth Fetiluna | Run the validation checklist; add form-request tests for each rule | A validation test fails or a bad record is saved | Open |
+| R-08 | Local Laragon, PHP, or MySQL environment becomes unavailable | RES | 3 | 3 | 9 | Medium | Shem Casul | Keep a database backup and documented setup steps; record the working PHP version | Application cannot start or a migration fails | Monitoring |
+| R-09 | A framework or package version differs from the documented stack | TEC | 2 | 4 | 8 | Medium | Shem Casul | Pin PHP 8.4.1+ and Laravel 13.17; check `composer show` before acceptance | A dependency upgrade breaks a feature | Monitoring |
+| R-10 | Requirements are ambiguous or change during the build | SCO | 3 | 3 | 9 | Medium | Lonie Wayne Licayan | Baseline MM-05; route new features through MM-21 | A new feature request or an unclear acceptance test | Monitoring |
+| R-11 | Test data is unrealistic, so defects are missed | QUA | 3 | 3 | 9 | Medium | John Kieth Fetiluna | Use normal, boundary, and invalid data for every feature | Tests pass but a real input fails | Open |
+| R-12 | Student users find the application confusing on first use | USR | 3 | 3 | 9 | Medium | Thomas Bandoy | Run a guided walkthrough with the student representative; simplify labels and layout | A participant needs help to record a transaction | Open |
+| R-13 | Mail delivery fails, so the weekly summary is not received | INT | 3 | 3 | 9 | Medium | Shem Casul | Test with a local mail catcher; record the production mail settings needed | No mail arrives in a test run | Open |
+| R-14 | Google Calendar sync creates duplicate or missing events | INT | 2 | 3 | 6 | Medium | Shem Casul | Store one event record per transaction; test sync and disconnect | A transaction has zero or two events | Open |
+| R-15 | A team member becomes unavailable | RES | 2 | 4 | 8 | Medium | Lonie Wayne Licayan | Cross-brief tasks; freeze new features if backend capacity is lost | A member misses two commitments | Monitoring |
+| R-16 | Documentation contains stale facts or placeholders | DOC | 2 | 3 | 6 | Medium | Radieh josh Rolida | Check the document set against MM-00 before each build; rebuild with `docs/build.ps1` | Placeholder or stale date found in review | Open |
+| R-17 | Scope creep adds features outside the approved baseline | SCO | 2 | 3 | 6 | Medium | Lonie Wayne Licayan | Hold the MM-05 baseline; require sponsor approval for additions | A request for a feature not in MM-05 | Monitoring |
 
-*Example:*
+## 4. Critical and High Risk Detail
 
-| Role | Responsibilities |
-|------|------------------|
-| Project Manager | Overall accountability for risk management, facilitates risk identification activities, ensures response plans are implemented, reports on risk status |
-| Project Team | Identify risks, provide expertise for analysis, implement risk responses when assigned |
-| Risk Owner | Accountable for monitoring and controlling specific assigned risks, implementing response strategies |
-| Steering Committee | Review high-level risks, make decisions on risk response strategies requiring additional resources |
-| Stakeholders | Identify risks within their areas of expertise, support risk response implementation |
+### R-03 — Cross-user data exposure
 
-### 1.3 Risk Thresholds
+This is the highest-severity risk because a failure would break privacy and trust. The response is preventive: every model that holds user data must have a policy, every query must scope to the signed-in user, and the automated suite must include a cross-user read and write attempt. The QA tester treats a failed isolation test as a release blocker.
 
-*Define the risk thresholds that determine which risks require response planning and which are accepted without further action.*
+### R-01 — Google credentials
 
-*Example:*
+The project can still be accepted without live Google testing if the limitation is recorded. The team will build the integration against the documented OAuth contract, test the callback and token handling with mocks, and retest live if credentials arrive before 2026-12-21.
 
-| Risk Score | Threshold Category | Action Required |
-|------------|-------------------|----------------|
-| 15-25 | High | Immediate attention required. Response strategy must be developed and implemented. Regular monitoring and reporting. Escalate to steering committee. |
-| 8-14 | Medium | Response strategy should be developed. Assigned to risk owner for monitoring. Reported in status meetings. |
-| 1-7 | Low | Accept or monitor. Document assumptions. No immediate response action required beyond normal monitoring. |
+### R-02 — Total accuracy
 
----
+Totals are the core value of a finance tracker. The team compares four sources for every tested month: the transaction list, the dashboard summary, the report chart, and the exported CSV. Any disagreement is logged as a defect.
 
-## 2. Risk Identification and Categorization
+### R-05 — Open UI defects
 
-### 2.1 Risk Categories
+The **Document bugs** card holds the observed UI issues. At 2026-12-01 the explicit open item is a click-target problem: only the text label responds, not the full field box. The team will fix it, retest it, and mark the comment fixed before handover.
 
-*Define the categories used to organize risks.*
+## 5. Monitoring
 
-*Example:*
+| Activity | Frequency | Owner |
+|---|---|---|
+| Register review | Weekly, Friday | Lonie Wayne Licayan |
+| Technical risk update | Weekly | Shem Casul |
+| Quality and defect risk update | Weekly | John Kieth Fetiluna |
+| Usability risk update | Weekly | Thomas Bandoy |
+| Escalation of critical risks | Within one working day | Lonie Wayne Licayan |
 
-| Risk Category | Description | Examples |
-|---------------|-------------|----------|
-| Technical | Risks related to technology, requirements, complexity, interfaces, performance, reliability, quality | Integration failures, performance issues, technological limitations |
-| Schedule | Risks affecting project timeline, milestones, critical path | Resource availability delays, dependent milestone slippage, unrealistic time estimates |
-| Cost | Risks impacting project budget and financial resources | Inaccurate estimates, currency fluctuations, cost overruns, funding changes |
-| Resource | Risks relating to human resources, skills, availability | Key personnel departure, skill shortages, inadequate staffing |
-| External | Risks outside project control, including market, regulatory, vendor | Regulatory changes, market shifts, vendor performance, weather events |
-| Organizational | Risks related to business operations, governance, prioritization | Changing priorities, restructuring, process inadequacies |
-| Change Management | Risks related to user adoption, business process changes | User resistance, inadequate training, process redesign challenges |
-| Scope | Risks related to scope definition, changes, creep | Undefined requirements, scope ambiguity, unauthorized changes |
+## 6. Closed and Realised Risks
 
-### 2.2 Risk Identification Methods
+| ID | Risk | Outcome | Closed |
+|---|---|---|---|
+| — | — | No risks closed at 2026-12-01 | — |
 
-*List methods used to identify risks.*
+## Approval
 
-*Example:*
+| Name | Role | Signature | Date |
+|---|---|---|---|
+| Lonie Wayne Licayan | Project Manager | | 2026-12-01 |
+| Course Instructor / Faculty Adviser | Project Sponsor | | 2026-12-01 |
 
-* Documentation review
-* Brainstorming sessions
-* Expert interviews
-* SWOT analysis
-* Checklist review
-* Assumption analysis
-* Diagramming techniques
-* Lessons learned from previous projects
-* Root cause analysis
-* Stakeholder feedback
+## Revision History
 
-### 2.3 Risk ID Format
-
-*Define the format for risk identification numbers.*
-
-*Example: Risk IDs follow the format RISK-[Category Code]-[Sequential Number]:*
-* *RISK-T-001: First technical risk*
-* *RISK-S-001: First schedule risk*
-* *RISK-C-001: First cost risk*
-* *RISK-R-001: First resource risk*
-* *RISK-E-001: First external risk*
-* *RISK-O-001: First organizational risk*
-* *RISK-CM-001: First change management risk*
-* *RISK-SC-001: First scope risk*
-
----
-
-## 3. Risk Assessment
-
-### 3.1 Probability Assessment
-
-*Define the probability scale for evaluating risk likelihood.*
-
-*Example:*
-
-| Score | Level | Description | Probability Range |
-|-------|-------|-------------|------------------|
-| 5 | Very High | Almost certain to occur | >90% |
-| 4 | High | Likely to occur | >70% to 90% |
-| 3 | Medium | May occur | >30% to 70% |
-| 2 | Low | Unlikely to occur | 10% to 30% |
-| 1 | Very Low | Rare occurrence | <10% |
-
-Record the assessment horizon and evidence for each probability estimate. These ordinal scores prioritize attention; their product is not an expected monetary loss. Calibrate impact boundaries to the project, specify inclusive/exclusive limits in consistent units, and require explicit acceptance authority even for low-scoring severe consequences.
-
-### 3.2 Impact Assessment
-
-*Define the impact scale for evaluating risk consequences.*
-
-*Example:*
-
-| Score | Level | Schedule Impact | Cost Impact | Scope/Quality Impact | Reputational Impact |
-|-------|-------|-----------------|------------|---------------------|---------------------|
-| 5 | Very High | >2 months | >20% budget increase | Unacceptable to sponsor/stakeholders | Major negative publicity |
-| 4 | High | 1-2 months | 10-20% budget increase | Major functionality affected | Limited negative publicity |
-| 3 | Medium | 2-4 weeks | 5-10% budget increase | Some functionality affected | Stakeholder complaints |
-| 2 | Low | 1-2 weeks | 1-5% budget increase | Minor functionality affected | Minor stakeholder concerns |
-| 1 | Very Low | <1 week | <1% budget increase | Minimal effect | No stakeholder concerns |
-
-### 3.3 Risk Score Calculation
-
-*Explain how risk scores are calculated and prioritized.*
-
-*Example: Risk score is calculated by multiplying probability score by impact score:*
-* *Risk Score = Probability Score × Impact Score*
-* *Range: 1-25*
-
-*For risks with different impacts across categories (schedule, cost, etc.), use the highest impact score for calculation.*
-
-### 3.4 Risk Prioritization Matrix
-
-*Provide a visual representation of risk prioritization.*
-
-*Example:*
-
-| Probability/Impact | Very Low (1) | Low (2) | Medium (3) | High (4) | Very High (5) |
-|-------------------|--------------|---------|------------|----------|---------------|
-| **Very High (5)** | 5 | 10 | 15 | 20 | **25** |
-| **High (4)** | 4 | 8 | 12 | **16** | **20** |
-| **Medium (3)** | 3 | 6 | **9** | **12** | **15** |
-| **Low (2)** | 2 | 4 | 6 | 8 | 10 |
-| **Very Low (1)** | 1 | 2 | 3 | 4 | 5 |
-
-*Legend:*
-* *Red (15-25): High Risk - Immediate attention and response required*
-* *Yellow (8-14): Medium Risk - Active monitoring and response planning needed*
-* *Green (1-7): Low Risk - Monitor or accept with minimal action*
-
----
-
-## 4. Risk Response Planning
-
-### 4.1 Response Strategy Types
-
-*Define the different types of risk response strategies.*
-
-*Example:*
-
-| Strategy | Description | When to Use | Example |
-|----------|-------------|-------------|---------|
-| **Avoid** | Eliminate the threat by eliminating the cause | High impact threats with feasible elimination options | Change project approach to eliminate dependency on external system |
-| **Transfer** | Shift the impact and ownership to a third party | Insurable risks or those better managed by specialists | Obtain insurance, use external vendor with contract penalties |
-| **Mitigate** | Reduce probability and/or impact to acceptable levels | Risks that can be reduced through proactive actions | Conduct additional testing, add contingency time |
-| **Accept** | Acknowledge risk and take no action unless it occurs | Low risks or those with unfeasible responses | Document low risks and continue monitoring |
-| **Contingent Response** | Prepared responses to be used only if certain events occur | Risks that need trigger points for response | Prepare backup vendor if primary vendor performance declines below threshold |
-| **Escalate** | Risk outside project scope, escalate to appropriate level | Risks beyond project manager's authority | Organizational policy changes that affect multiple projects |
-
-### 4.2 Risk Response Development
-
-*Provide guidance on developing effective risk responses.*
-
-*Example: Effective risk responses should be:*
-
-* *Appropriate for the significance of the risk*
-* *Cost-effective (response cost should not exceed risk impact)*
-* *Realistic within project constraints*
-* *Agreed upon by relevant stakeholders*
-* *Owned by a responsible individual*
-* *Timely (implemented before risk trigger occurs)*
-
-### 4.3 Secondary Risks
-
-*Define how to handle secondary risks that may arise from implementing risk responses.*
-
-*Example: All risk responses should be assessed for potential secondary risks. These secondary risks should be identified, analyzed, and added to the Risk Register with their own risk IDs and response plans.*
-
----
-
-## 5. Risk Monitoring and Control
-
-### 5.1 Risk Review Schedule
-
-*Define how often risks will be reviewed and by whom.*
-
-*Example:*
-
-| Review Type | Frequency | Participants | Purpose |
-|-------------|-----------|--------------|---------|
-| Project Status Meeting | Weekly | Project Team | Review status of active risks, identify new risks |
-| Risk Review Meeting | Monthly | Project Team, Key Stakeholders | Comprehensive review of Risk Register |
-| Steering Committee Meeting | Monthly | Steering Committee | Review high-priority risks, approve response plans requiring additional resources |
-| Risk Reassessment | After major changes | Project Team | Identify new risks and reassess existing risks after significant project changes |
-
-### 5.2 Risk Triggers and Early Warning Signs
-
-*Explain how to identify and use risk triggers for early risk detection.*
-
-*Example: Risk triggers are events or circumstances that indicate a risk is about to occur or has occurred. Each risk should have identified triggers where possible. Project team members should be aware of these triggers and report them immediately when observed. Examples include:*
-
-* *Schedule variance >5% (trigger for schedule delay risk)*
-* *Team member resignation (trigger for resource availability risk)*
-* *Stakeholder expressing concerns (trigger for scope change risk)*
-* *Vendor missing first deliverable (trigger for vendor performance risk)*
-
-### 5.3 Risk Status Tracking
-
-*Define how risk status will be tracked and reported.*
-
-*Example: Risk status will be tracked using the following designations:*
-
-* *Identified: Risk has been identified but not yet analyzed*
-* *Analyzed: Risk has been assessed for probability and impact*
-* *Planned: Response strategy has been determined*
-* *In Progress: Response actions are being implemented*
-* *Monitoring: Risk is being actively monitored*
-* *Occurred: Risk has materialized and become an issue*
-* *Closed: Risk is no longer relevant to the project*
-* *Residual: Risk has been addressed but residual risk remains*
-
----
-
-## 6. Risk Register
-
-*The main risk register table containing all identified risks and their assessment, response planning, and monitoring information.*
-
-| Risk ID | Risk Description | Category | Probability (1-5) | Impact (1-5) | Risk Score | Priority | Response Strategy | Response Actions | Owner | Status | Due Date | Comments |
-|---------|------------------|----------|-------------------|--------------|------------|----------|-------------------|------------------|-------|--------|----------|----------|
-| *RISK-T-001* | *System integration with legacy applications may fail due to outdated APIs* | *Technical* | *4* | *5* | *20* | *High* | *Mitigate* | *1. Perform early integration testing with legacy systems<br>2. Develop API adapters<br>3. Prepare contingency plan for manual data transfer* | *John Smith* | *In Progress* | *2026-12-01* | *Integration test environment set up, preliminary tests showing compatibility issues with Finance system* |
-| *RISK-S-001* | *Key resources may be unavailable during critical implementation phase due to fiscal year-end activities* | *Schedule* | *3* | *4* | *12* | *Medium* | *Mitigate* | *1. Adjust project schedule to avoid fiscal year-end<br>2. Cross-train team members<br>3. Identify backup resources* | *Jane Doe* | *Planned* | *2026-12-01* | *HR has provided list of potential backup resources* |
-| *RISK-C-001* | *Vendor costs may exceed budget due to currency fluctuations* | *Cost* | *2* | *3* | *6* | *Low* | *Accept* | *Monitor currency trends, incorporate small contingency* | *Mike Johnson* | *Monitoring* | *N/A* | *Currency has been stable for past 6 months* |
-| *RISK-E-001* | *Regulatory changes may require system redesign* | *External* | *2* | *5* | *10* | *Medium* | *Mitigate/Transfer* | *1. Regular regulatory monitoring<br>2. Include compliance review in design phases<br>3. Include regulatory clause in vendor contract* | *Sarah Williams* | *Monitoring* | *2026-12-01* | *Regulatory review scheduled for next month* |
-| *RISK-CM-001* | *Users may resist adopting new system due to significant process changes* | *Change Management* | *4* | *4* | *16* | *High* | *Mitigate* | *1. Early stakeholder engagement<br>2. Comprehensive training program<br>3. Super-user network<br>4. Regular communication about benefits* | *Robert Brown* | *In Progress* | *2026-12-01* | *Initial stakeholder sessions completed with positive feedback* |
-
----
-
-## 7. Risk History Log
-
-*Track the history of changes to risks, including status changes, assessment changes, and response plan updates.*
-
-| Date | Risk ID | Change Description | Previous Values | New Values | Changed By | Reason for Change |
-|------|---------|--------------------|--------------------|-------------|------------|------------------|
-| *2026-12-01* | *RISK-T-001* | *Probability increased* | *Probability: 3* | *Probability: 4* | *John Smith* | *Initial integration test results showed more compatibility issues than expected* |
-| *2026-12-01* | *RISK-S-001* | *Status change* | *Status: Identified* | *Status: Planned* | *Jane Doe* | *Response plan finalized and approved* |
-| *2026-12-01* | *RISK-CM-001* | *Risk added* | *N/A* | *New risk* | *Robert Brown* | *Identified during stakeholder analysis* |
-| *2026-12-01* | *RISK-C-001* | *Risk closed* | *Status: Monitoring* | *Status: Closed* | *Mike Johnson* | *Risk no longer relevant as vendor payments complete* |
-
----
-
-## 8. Approval
-
-*Approval of the initial Risk Register and regular reviews.*
-
-| Name | Title | Signature | Date |
-|------|-------|-----------|------|
-| [Name] | Project Sponsor | [Signature/approval reference] | [Date] |
+| Version | Date | Description | Author |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Register created with 17 assessed risks and owners | Lonie Wayne Licayan |

@@ -1,922 +1,519 @@
 ---
-title: "Technical Design Document (TDD)"
+title: "Technical Design Document"
 subtitle: "MoneyMate"
 author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-16"
 version: "1.0"
-status: "Draft"
+status: "Final"
 ---
-## Example implementation contract
-
-Code, queries, configuration, versions, thresholds, and sample output illustrate the design; they are not a tested deployment bundle. Record the actual platform/version, supported dependencies, credentials source, least-privilege access, environment-specific values, and test results before use. Pin release artifacts and validate rollback and failure paths in the target environment. Never use sample secrets or sample approval results as operational evidence.
-
-| Document ID | [TDD-PROJECT-ID] |
-|-------------|------------------|
-| Version     | 1.0              |
-| Date        | 2026-12-01       |
-| Author(s)   | [Name(s)]        |
-| Status      | [Draft/In Review/Approved/Implemented] |
-| Project     | MoneyMate   |
-
-## Document Revision History
-
-| Version | Date       | Author(s)   | Description of Changes |
-|---------|------------|-------------|------------------------|
-| 0.1     | 2026-12-01 | [Author]    | Initial draft          |
-| 1.0     | 2026-12-01 | [Author]    | Approved version       |
-
-## Table of Contents
-
-1. [Introduction](#1-introduction)
-   1. [Purpose](#11-purpose)
-   2. [Scope](#12-scope)
-   3. [Definitions, Acronyms, and Abbreviations](#13-definitions-acronyms-and-abbreviations)
-   4. [References](#14-references)
-   5. [Document Overview](#15-document-overview)
-2. [System Overview](#2-system-overview)
-   1. [System Context](#21-system-context)
-   2. [Design Goals and Constraints](#22-design-goals-and-constraints)
-   3. [Assumptions and Dependencies](#23-assumptions-and-dependencies)
-3. [System Architecture](#3-system-architecture)
-   1. [Architectural Overview](#31-architectural-overview)
-   2. [Component Diagram](#32-component-diagram)
-   3. [Deployment Diagram](#33-deployment-diagram)
-   4. [Technology Stack](#34-technology-stack)
-4. [Data Architecture](#4-data-architecture)
-   1. [Data Model](#41-data-model)
-   2. [Database Design](#42-database-design)
-   3. [Data Flow Diagrams](#43-data-flow-diagrams)
-   4. [Data Migration Strategy](#44-data-migration-strategy)
-5. [Interface Specifications](#5-interface-specifications)
-   1. [User Interfaces](#51-user-interfaces)
-   2. [API Specifications](#52-api-specifications)
-   3. [External System Interfaces](#53-external-system-interfaces)
-   4. [Hardware Interfaces](#54-hardware-interfaces)
-6. [Detailed System Design](#6-detailed-system-design)
-   1. [Component 1 Design](#61-component-1-design)
-   2. [Component 2 Design](#62-component-2-design)
-   3. [Design Patterns and Principles](#63-design-patterns-and-principles)
-   4. [Algorithm Descriptions](#64-algorithm-descriptions)
-7. [Security Architecture](#7-security-architecture)
-   1. [Authentication and Authorization](#71-authentication-and-authorization)
-   2. [Data Protection](#72-data-protection)
-   3. [Secure Communication](#73-secure-communication)
-   4. [Audit and Compliance](#74-audit-and-compliance)
-8. [Performance and Scalability](#8-performance-and-scalability)
-   1. [Performance Requirements](#81-performance-requirements)
-   2. [Scalability Approach](#82-scalability-approach)
-   3. [Capacity Planning](#83-capacity-planning)
-   4. [Caching Strategy](#84-caching-strategy)
-9. [Error Handling and Fault Tolerance](#9-error-handling-and-fault-tolerance)
-   1. [Error Handling Strategy](#91-error-handling-strategy)
-   2. [Fault Tolerance Mechanisms](#92-fault-tolerance-mechanisms)
-   3. [Disaster Recovery](#93-disaster-recovery)
-10. [Deployment and DevOps](#10-deployment-and-devops)
-    1. [Deployment Architecture](#101-deployment-architecture)
-    2. [CI/CD Pipeline](#102-cicd-pipeline)
-    3. [Environment Configuration](#103-environment-configuration)
-    4. [Monitoring and Observability](#104-monitoring-and-observability)
-11. [Testing Strategy](#11-testing-strategy)
-    1. [Testing Approach](#111-testing-approach)
-    2. [Test Environments](#112-test-environments)
-    3. [Test Automation](#113-test-automation)
-    4. [Performance Testing](#114-performance-testing)
-12. [Implementation Plan](#12-implementation-plan)
-    1. [Development Phases](#121-development-phases)
-    2. [Resource Requirements](#122-resource-requirements)
-    3. [Implementation Risks](#123-implementation-risks)
-13. [Appendices](#13-appendices)
-    1. [Architecture Decision Records (ADRs)](#131-architecture-decision-records-adrs)
-    2. [Technical Spike Results](#132-technical-spike-results)
-    3. [Reference Code Examples](#133-reference-code-examples)
-    4. [Glossary](#134-glossary)
 
 ## 1. Introduction
 
 ### 1.1 Purpose
 
-This Technical Design Document (TDD) provides a comprehensive description of the system architecture and detailed design for the [System/Application Name]. It serves as a blueprint for the development team to implement the system according to the requirements specified in the Software Requirements Specification (SRS).
+This document describes how MoneyMate is built. It covers the architecture, the data model, the interfaces, the security model, and the deployment approach. It is the reference for the backend developer, the frontend developer, and the tester.
 
 ### 1.2 Scope
 
-This document covers the technical design aspects of [System/Application Name], including system architecture, component design, data structures, interfaces, security measures, and deployment considerations. It builds upon the requirements specified in the SRS document [Reference to SRS Document ID].
+The design covers the Laravel web application at `http://moneymate.localhost`, its MySQL database, the scheduled commands, the notification system, and the optional Google integration. It does not cover a native mobile app, public cloud hosting, or bank feeds.
 
-### 1.3 Definitions, Acronyms, and Abbreviations
+### 1.3 Definitions
 
-| Term | Definition |
-|------|------------|
-| API | Application Programming Interface |
-| AWS | Amazon Web Services |
-| CDN | Content Delivery Network |
-| CI/CD | Continuous Integration/Continuous Deployment |
-| DBMS | Database Management System |
-| JWT | JSON Web Token |
-| MVC | Model-View-Controller |
-| REST | Representational State Transfer |
-| TDD | Technical Design Document |
-| UI | User Interface |
-| [Additional terms specific to the project] | [Definitions] |
+| Term | Meaning |
+|---|---|
+| Transaction | One income or expense record owned by one user |
+| Category | A label for a transaction, either a shared default or a user's own |
+| Budget | A monthly spending limit for one category |
+| Savings goal | A target amount with contributions |
+| Recurring transaction | A rule that posts a transaction on a schedule |
+| Insight | An automatically generated observation about spending |
+| Policy | A Laravel authorisation class that scopes a model to its owner |
 
 ### 1.4 References
 
-1. Software Requirements Specification (SRS) - [Document ID]
-2. [Company] Software Development Standards - [Document ID]
-3. [External reference documents, standards, or guidelines]
-4. [Any other relevant reference materials]
+- MM-05 Business Requirements Document
+- MM-17 Test Plan
+- MM-13 Risk Register
+- Laravel 13 documentation and the installed `composer.lock`
 
 ### 1.5 Document Overview
 
-This document is organized into the following major sections:
-- **System Overview**: Provides a high-level description of the system and its context
-- **System Architecture**: Describes the overall architecture and component structure
-- **Data Architecture**: Details the data model and database design
-- **Interface Specifications**: Defines all system interfaces
-- **Detailed System Design**: Provides detailed design for each system component
-- **Security Architecture**: Outlines the security measures and controls
-- **Performance and Scalability**: Describes approaches for meeting performance requirements
-- **Error Handling and Fault Tolerance**: Details error handling strategies
-- **Deployment and DevOps**: Covers deployment architecture and CI/CD pipelines
-- **Testing Strategy**: Outlines the approach to system testing
-- **Implementation Plan**: Provides the plan for implementing the design
+Sections 2 to 4 describe the system and its data. Sections 5 to 7 describe interfaces, components, and security. Sections 8 to 12 describe performance, errors, deployment, testing, and the implementation plan.
 
 ## 2. System Overview
 
-### 2.1 System Context
+### 2.1 Context
 
-_Provide a description of where the system fits within the larger enterprise architecture or ecosystem. Include a context diagram showing the system boundaries and its interactions with external systems, users, and data sources._
+MoneyMate is a single-tenant, multi-user web application. A student registers, signs in, and manages only their own financial records. The system runs on the local Laragon stack. The only external services are Google OAuth and Google Calendar (optional) and an SMTP or local mail catcher for the weekly summary.
 
-**Example (CRM System):**
-The Customer Relationship Management (CRM) system will integrate with multiple existing systems within the organization, including the MoneyMate system, Marketing Automation Platform, and Customer Support Ticketing system. External integrations include payment gateways and third-party data enrichment services.
+```text
+Student browser
+      |
+      v
+Laravel application (routes -> controllers -> models -> MySQL)
+      |                         |
+      |                         +--> Scheduler (insights, recurring, weekly mail)
+      |                         +--> Queue (mail and notifications)
+      +--> Google OAuth / Calendar (optional)
+```
 
-[Insert System Context Diagram]
+### 2.2 Design Goals
 
-### 2.2 Design Goals and Constraints
+1. Correct money arithmetic: use decimal columns, never floating point for stored amounts.
+2. Strict data isolation: every user-owned record is scoped to the signed-in user.
+3. Clear separation: controllers orchestrate, models hold rules, form requests validate.
+4. Predictable scheduling: idempotent commands that do not double-post.
+5. Simple local operation: one command starts the app, one command runs migrations.
 
-_List the primary design goals and constraints that influence the technical design decisions._
+### 2.3 Assumptions and Constraints
 
-**Design Goals:**
-- Provide a scalable architecture that can support up to [X] concurrent users
-- Ensure system availability of 99.9% during business hours
-- Support integration with legacy systems using standardized interfaces
-- Enable rapid feature development through modular architecture
-- Minimize operational costs through efficient resource utilization
-
-**Design Constraints:**
-- Must use existing corporate database infrastructure (Oracle 19c)
-- Must comply with [specific regulatory requirements]
-- Development timeline limited to [X] months
-- Must operate within existing cloud environment (AWS/Azure/GCP)
-- [Any budget, technology, or organizational constraints]
-
-### 2.3 Assumptions and Dependencies
-
-_List the assumptions made during the design process and the dependencies on external systems, libraries, or services._
-
-**Assumptions:**
-- Network bandwidth between data centers will be at least [X] Mbps
-- User devices will meet minimum hardware and software requirements
-- Peak usage will occur during [specific time periods]
-- [Other relevant assumptions]
-
-**Dependencies:**
-- Integration with [External System] API version [X.X]
-- Availability of [specific cloud services]
-- [Third-party libraries or frameworks]
-- [Other external dependencies]
+- PHP 8.4.1 or later; the installed runtime is PHP 8.5.
+- Laravel 13 (`composer.json` requires `^13.17`; the installed framework is 13.43.0).
+- MySQL through Laragon; the database is local to the development machine.
+- Timezone `Asia/Manila` for schedules and display.
+- No paid hosting, domain, or third-party subscription.
 
 ## 3. System Architecture
 
 ### 3.1 Architectural Overview
 
-_Provide a high-level overview of the system architecture, including the architectural style or pattern (e.g., microservices, layered architecture, event-driven, etc.)._
+MoneyMate follows Laravel's model-view-controller structure with supporting services:
 
-**Example (E-commerce Platform):**
-The e-commerce platform follows a microservices architecture pattern, with services organized around business capabilities. The architecture employs a reactive design to handle high concurrency and provides resilience through circuit breakers and bulkheads. The system uses an API gateway for request routing and implements the CQRS pattern for handling complex queries separately from commands.
-
-[Insert High-Level Architecture Diagram]
+- **Routes** (`routes/web.php`) map URLs to controller actions and apply middleware.
+- **Controllers** (`app/Http/Controllers`) validate input, call models and services, and return views or redirects.
+- **Form requests** validate input before a controller runs.
+- **Models** (`app/Models`) hold relationships, scopes, and domain rules.
+- **Policies** authorise access to user-owned records.
+- **Notifications** (`app/Notifications`) build in-app alerts and the weekly mail.
+- **Scheduled commands** (`routes/console.php`) generate insights, post recurring entries, and send summaries.
+- **Blade views** render the screens and charts.
 
 ### 3.2 Component Diagram
 
-_Provide a component diagram showing the major components of the system and their relationships._
-
-[Insert Component Diagram]
-
-**Component Descriptions:**
-
-| Component | Description | Responsibilities |
-|-----------|-------------|------------------|
-| User Management Service | Handles user authentication and profile management | User registration, authentication, profile management |
-| Product Catalog Service | Manages product information and categories | Product CRUD operations, category management, search |
-| Order Processing Service | Manages order creation and fulfillment | Order creation, payment processing, order status tracking |
-| [Additional components] | [Description] | [Responsibilities] |
+```text
+Browser
+  |
+  v
+routes/web.php  --middleware(auth, verified, throttle)-->  Controllers
+                                                              |
+        +-----------------+-----------------+-----------------+
+        |                 |                 |                 |
+   Form Requests      Models            Policies        Notifications
+        |                 |                 |                 |
+        +----------> MySQL database <------+-----------------+
+                          ^
+                          |
+                  Scheduled commands (scheduler)
+```
 
 ### 3.3 Deployment Diagram
 
-_Provide a deployment diagram showing the physical deployment of the system components across servers, containers, or cloud services._
-
-[Insert Deployment Diagram]
-
-**Deployment Environment Specifications:**
-
-| Environment | Purpose | Configuration |
-|-------------|---------|---------------|
-| Development | Feature development and unit testing | [Specifications] |
-| QA/Test | Integration and system testing | [Specifications] |
-| Staging | Pre-production validation | [Specifications] |
-| Production | Live system | [Specifications] |
+```text
+Windows host
+  Laragon
+    Apache/Nginx  -->  public/index.php  -->  Laravel
+    MySQL 8        -->  moneymate database
+    PHP 8.5 CLI    -->  php artisan serve / scheduler / queue
+  Browser          -->  http://moneymate.localhost
+```
 
 ### 3.4 Technology Stack
 
-_List the technologies, frameworks, languages, and tools used in the system implementation._
-
-**Frontend:**
-- Framework: [React/Angular/Vue.js/etc.]
-- State Management: [Redux/Vuex/Context API/etc.]
-- UI Component Library: [Material-UI/Bootstrap/Ant Design/etc.]
-- Build Tools: [Webpack/Vite/etc.]
-
-**Backend:**
-- Language: [Java/Python/Node.js/C#/Go/etc.]
-- Framework: [Spring Boot/Django/Express/ASP.NET Core/etc.]
-- API Specification: [OpenAPI/Swagger/etc.]
-
-**Database:**
-- Primary Database: [PostgreSQL/MySQL/Oracle/SQL Server/MongoDB/etc.]
-- Caching: [Redis/Memcached/etc.]
-- Search Engine: [Elasticsearch/Solr/etc.]
-
-**Infrastructure:**
-- Cloud Platform: [AWS/Azure/GCP/etc.]
-- Containerization: [Docker/Kubernetes/etc.]
-- CI/CD: [Jenkins/GitHub Actions/GitLab CI/etc.]
-- Monitoring: [Prometheus/Grafana/New Relic/etc.]
-
-**Security:**
-- Authentication: [OAuth 2.0/OIDC/SAML/etc.]
-- Secret Management: [Vault/AWS Secrets Manager/etc.]
+| Layer | Technology | Version |
+|---|---|---|
+| Language | PHP | 8.4.1+ (installed 8.5) |
+| Framework | Laravel | 13 (installed 13.43.0) |
+| Database | MySQL | Laragon default |
+| Front end | Blade, CSS, JavaScript | Bundled with the app |
+| Charts | Chart.js | As used in the dashboard and report views |
+| Mail | Laravel Mail | SMTP or local mail catcher |
+| Tests | PHPUnit | Installed with Laravel |
+| Formatting | Laravel Pint | Installed with Laravel |
+| Server | Laragon | Local development |
 
 ## 4. Data Architecture
 
 ### 4.1 Data Model
 
-_Describe the conceptual data model for the system, including the major entities and their relationships._
+The core entities and relationships:
 
-[Insert Entity-Relationship Diagram]
-
-**Entity Descriptions:**
-
-| Entity | Description | Key Attributes |
-|--------|-------------|----------------|
-| User | Represents system users | UserID, Username, Email, Role |
-| Product | Represents products available in the system | ProductID, Name, Description, Price |
-| Order | Represents customer orders | OrderID, UserID, OrderDate, Status |
-| [Additional entities] | [Description] | [Key Attributes] |
+```text
+User 1---1 UserSetting
+User 1---* Category
+User 1---* Transaction *---1 Category
+User 1---* Budget *---1 Category
+User 1---* SavingsGoal 1---* SavingsContribution
+User 1---* RecurringTransaction *---1 Category
+User 1---1 UserGoogleAccount
+User 1---* GoogleCalendarEvent *---1 Transaction
+User 1---* DatabaseNotification
+```
 
 ### 4.2 Database Design
 
-_Provide the logical and physical database design, including tables, views, stored procedures, and indexing strategy._
+#### users
 
-**Database Type:** [Relational/NoSQL/Hybrid]
+Extends the default Laravel user table with profile fields. Holds name, email, password, and timestamps.
 
-**Schema Design:**
-- [Database 1 Name]
-  - [Table/Collection 1 Name]
-    - Columns/Fields
-    - Primary Key, Foreign Keys
-    - Indexes
-  - [Table/Collection 2 Name]
-    - ...
-- [Database 2 Name (if applicable)]
-  - ...
+#### user_settings
 
-**Indexing Strategy:**
-- [Table/Collection]: [Index Type] on [Column(s)] for [Purpose]
-- [Additional indexes]
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key, unique | One row per user, cascades on delete |
+| default_currency | char(3) | Default `PHP` |
+| country_code | char(2) | Default `PH` |
+| date_format | varchar(20) | Default `MMM DD, YYYY` |
+| timezone | varchar(64) | Default `Asia/Manila` |
+| weekly_summary_enabled | boolean | Default true |
+| two_step_enabled | boolean | Default false |
+| opening_balance | decimal(12,2) | Default 0 |
+| opening_balance_date | date, nullable | Start of the opening balance |
 
-**Partitioning Strategy (if applicable):**
-- [Partitioning approach]
-- [Partition key selection rationale]
+#### categories
 
-### 4.3 Data Flow Diagrams
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key, nullable | Null means a shared system category |
+| name | varchar(60) | Category label |
+| type | varchar(10) | `income` or `expense` |
+| color | char(7), nullable | Hex colour |
+| icon | varchar(40), nullable | Icon key |
+| is_system | boolean | True for shared defaults |
+| sort_order | smallint | Display order |
 
-_Provide data flow diagrams showing how data moves through the system._
+Unique on `(user_id, type, name)`; indexed on `(type, is_system)`.
 
-[Insert Data Flow Diagram(s)]
+#### transactions
 
-### 4.4 Data Migration Strategy
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key | Owner, cascades on delete |
+| category_id | foreign key, nullable | Null on category delete |
+| type | varchar(10) | `income` or `expense` |
+| amount | decimal(12,2) | Stored amount |
+| currency | char(3) | Default `PHP` |
+| occurred_on | date | Transaction date |
+| description | varchar(200), nullable | Free text |
+| is_private | boolean | Default false |
 
-_If applicable, describe the strategy for migrating data from existing systems._
+Indexed on `(user_id, occurred_on)`, `(user_id, type, occurred_on)`, and `(user_id, category_id)`. Soft deletes are enabled.
 
-**Migration Approach:**
-- [Phased/Big Bang/Parallel]
+#### budgets
 
-**Data Mapping:**
-- [Source System] [Entity] → [Target System] [Entity]
-- [Field mapping details]
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key | Owner |
+| category_id | foreign key | Budgeted category |
+| month | date | First day of the budget month |
+| amount | decimal(12,2) | Limit |
 
-**Migration Tools:**
-- [ETL tools/Custom scripts/Third-party solutions]
+Unique on `(user_id, category_id, month)`; indexed on `(user_id, month)`.
 
-**Validation Approach:**
-- [Data validation procedures]
-- [Reconciliation process]
+#### recurring_transactions
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key | Owner |
+| category_id | foreign key, nullable | Null on category delete |
+| type | varchar(10) | `income` or `expense` |
+| amount | decimal(12,2) | Amount to post |
+| currency | char(3) | Default `PHP` |
+| frequency | varchar(10) | `daily`, `weekly`, or `monthly` |
+| next_run_on | date | Next due date |
+| last_run_on | date, nullable | Last posted date |
+| end_on | date, nullable | Optional stop date |
+| description | varchar(200), nullable | Free text |
+| is_active | boolean | Default true |
+
+Indexed on `(user_id, next_run_on)`.
+
+#### savings_goals
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key | Owner |
+| name | varchar(120) | Goal name |
+| target_amount | decimal(12,2) | Target |
+| saved_amount | decimal(12,2) | Default 0 |
+| target_date | date, nullable | Optional deadline |
+| description | varchar(500), nullable | Free text |
+| is_completed | boolean | Default false |
+| completed_at | timestamp, nullable | Completion time |
+
+Indexed on `(user_id, is_completed)`.
+
+#### savings_contributions
+
+| Column | Type | Notes |
+|---|---|---|
+| savings_goal_id | foreign key | Goal, cascades on delete |
+| amount | decimal(12,2) | Contribution |
+| contributed_on | date | Date |
+| note | varchar(200), nullable | Free text |
+
+#### user_google_accounts
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key, unique | One Google link per user |
+| google_id | varchar, unique | Google account id |
+| email | varchar | Google email |
+| access_token | text | Token |
+| refresh_token | text, nullable | Refresh token |
+| token_expires_at | timestamp, nullable | Expiry |
+| scopes | json, nullable | Granted scopes |
+
+#### google_calendar_events
+
+| Column | Type | Notes |
+|---|---|---|
+| user_id | foreign key | Owner |
+| transaction_id | foreign key | Synced transaction |
+| google_event_id | varchar | Calendar event id |
+| synced_at | timestamp | Last sync |
+
+Unique on `(user_id, transaction_id)` to prevent duplicate events.
+
+#### notifications
+
+The default Laravel notifications table, read through the `DatabaseNotification` model. Each notification exposes a payload, title, message, icon, URL, advice, severity, and a stable `key` used for de-duplication.
+
+### 4.3 Data Flow
+
+**Recording a transaction**
+
+1. The user submits the transaction form.
+2. `StoreTransactionRequest` validates amount, type, category, and date.
+3. `TransactionController@store` creates the row for the signed-in user.
+4. `TransactionAlertEvaluator` checks the amount and the resulting balance.
+5. One alert is created for a large transaction and one for a low balance, each with a stable key.
+6. The dashboard recalculates the month's totals on the next request.
+
+**Posting a recurring transaction**
+
+1. The scheduler runs `recurring:post-due` hourly.
+2. The `due()` scope selects active rules with `next_run_on` on or before today.
+3. `recordTransaction()` creates the transaction and advances the next run date.
+4. The user receives a `RecurringTransactionPosted` notification.
+5. The loop runs at most twelve times per rule per execution to avoid runaway posting.
+
+**Weekly summary**
+
+1. The scheduler runs `reports:send-weekly-summaries` on Monday at 08:00 Asia/Manila.
+2. Users with `weekly_summary_enabled` are selected in chunks.
+3. The previous week's income, expenses, and count are calculated.
+4. `WeeklySummary` mail is queued to each opted-in user.
 
 ## 5. Interface Specifications
 
-### 5.1 User Interfaces
+### 5.1 User Interfaces (Routes and Screens)
 
-_Describe the user interface architecture and key design patterns. Reference UI mockups or prototypes if available._
+| Screen | Route | Controller |
+|---|---|---|
+| Login | `GET /login` | `AuthenticatedSessionController@create` |
+| Register | `GET /register` | `RegisteredUserController@create` |
+| Forgot password | `GET /forgot-password` | `PasswordResetLinkController@create` |
+| Reset password | `GET /reset-password/{token}` | `NewPasswordController@create` |
+| Dashboard | `GET /dashboard` | `DashboardController@index` |
+| Notifications | `GET /notifications` | `NotificationController@index` |
+| Transactions | `GET /transactions` | `TransactionController@index` |
+| Add transaction | `GET /transactions/create` | `TransactionController@create` |
+| Edit transaction | `GET /transactions/{transaction}/edit` | `TransactionController@edit` |
+| Reports | `GET /reports` | `ReportController@index` |
+| Export CSV | `GET /reports/export` | `ReportController@export` |
+| Settings | `GET /settings` | `SettingsController@edit` |
+| Profile | `GET /profile` | `ProfileController@edit` |
+| Google connect | `GET /auth/google/redirect` | `GoogleAuthController@redirect` |
+| Google callback | `GET /auth/google/callback` | `GoogleAuthController@callback` |
 
-**UI Architecture:**
-- [Architecture pattern: MVC, MVVM, Flux, etc.]
-- [Responsive design approach]
-- [Accessibility considerations]
-
-**Key UI Flows:**
-- [Flow 1 description]
-- [Flow 2 description]
-
-[Reference to UI mockups/prototypes in appendix or external documents]
+Budgets, categories, recurring transactions, and savings goals are handled through their controllers and the screens that host them.
 
 ### 5.2 API Specifications
 
-_Provide detailed specifications for all APIs exposed by the system._
+MoneyMate is a server-rendered application and does not expose a public JSON API. Form submissions use POST, PUT, and DELETE with CSRF protection. The CSV export is a streamed download from `GET /reports/export`.
 
-**API Design Principles:**
-- [RESTful/GraphQL/gRPC/etc.]
-- [Authentication mechanism]
-- [Versioning strategy]
-- [Rate limiting approach]
+### 5.3 External Interfaces
 
-**API Endpoints:**
+| Interface | Purpose | Failure behaviour |
+|---|---|---|
+| Google OAuth | Sign-in and Calendar access | Show an error, keep the local account usable |
+| Google Calendar | Create one event per synced transaction | Record the failure, allow retry |
+| SMTP or mail catcher | Weekly summary | Log the failure; do not block the app |
+| MySQL | Persistence | Show a clear error; the app cannot serve data without it |
 
-| Endpoint | Method | Description | Request Format | Response Format | Status Codes |
-|----------|--------|-------------|----------------|-----------------|--------------|
-| `/api/v1/users` | GET | Retrieve users list | [Query parameters] | [Response structure] | 200, 400, 401, 403 |
-| `/api/v1/users/{id}` | GET | Retrieve user by ID | [Path parameters] | [Response structure] | 200, 404, 401, 403 |
-| [Additional endpoints] | [HTTP method] | [Description] | [Request format] | [Response format] | [Status codes] |
+## 6. Detailed Component Design
 
-**Sample API Request/Response:**
+### 6.1 Dashboard
 
-```json
-// Sample Request
-GET /api/v1/users/123
-Authorization: Bearer {token}
+`DashboardController@index` resolves the selected month, loads the user's transactions, computes income, expenses, and balance, and passes category totals to the chart. It must include the opening balance in the balance calculation.
 
-// Sample Response
-{
-  "id": "123",
-  "username": "jsmith",
-  "email": "jsmith@example.com",
-  "role": "admin",
-  "createdAt": "2023-01-15T08:30:00Z"
-}
-```
+### 6.2 Transactions
 
-### 5.3 External System Interfaces
+`TransactionController` provides index, create, store, edit, update, and destroy. Every action resolves the transaction through the signed-in user, so a guessed ID returns 404. The `Transaction` model provides `between()` and `ofType()` scopes for filtering.
 
-_Describe interfaces with external systems, including data formats, protocols, and authentication mechanisms._
+### 6.3 Categories
 
-| Interface | System | Purpose | Protocol | Data Format | Authentication |
-|-----------|--------|---------|----------|-------------|----------------|
-| Payment Gateway | [Gateway Name] | Process payments | HTTPS | JSON | API Key + HMAC |
-| Email Service | [Service Name] | Send notifications | SMTP/API | JSON/MIME | OAuth 2.0 |
-| [Additional interfaces] | [System name] | [Purpose] | [Protocol] | [Format] | [Auth method] |
+`CategoryController` manages user categories. `Category::availableTo($user)` returns shared system categories plus the user's own. A user cannot edit or delete a system category.
 
-**Integration Patterns:**
-- [Synchronous/Asynchronous]
-- [Retry policy]
-- [Circuit breaker implementation]
-- [Error handling]
+### 6.4 Budgets
 
-### 5.4 Hardware Interfaces
+`BudgetController` sets one budget per category per month. The unique key prevents duplicates. The screen shows limit, spent, remaining, and an over-limit warning.
 
-_If applicable, describe any hardware interfaces required by the system._
+### 6.5 Savings Goals
 
-| Hardware | Interface Type | Communication Protocol | Purpose |
-|----------|----------------|------------------------|---------|
-| [Device type] | [Interface type] | [Protocol] | [Purpose] |
-| [Additional hardware] | [Interface type] | [Protocol] | [Purpose] |
+`SavingsGoalController` creates goals and adds contributions. `SavingsGoal::addContribution()` updates `saved_amount`, marks the goal complete when the target is met, and sets `completed_at`.
 
-## 6. Detailed System Design
+### 6.6 Recurring Transactions
 
-### 6.1 Component 1 Design
+`RecurringTransactionController` manages rules. `RecurringTransaction::recordTransaction()` creates the transaction, updates `last_run_on`, and advances `next_run_on` according to the frequency. The scheduler calls it through `recurring:post-due`.
 
-_Provide detailed design information for each major component of the system. Repeat this section for each component._
+### 6.7 Notifications and Insights
 
-**Component Name:** [Name]
+`NotificationController` lists notifications and marks one or all as read. `InsightProvider` produces budget insights. `insights:generate-budget-insights` runs daily at 07:00 Asia/Manila and de-duplicates by key within the month.
 
-**Purpose:** [Brief description of the component's purpose]
+### 6.8 Reports and Export
 
-**Functionality:**
-- [Function 1]
-- [Function 2]
-- ...
+`ReportController@index` builds the monthly and category summaries. `ReportController@export` streams a CSV with date, type, category, description, amount, and currency. Report totals must match the transaction list.
 
-**Internal Structure:**
-- [Subcomponents or classes]
-- [Responsibilities of each subcomponent]
+### 6.9 Settings and Profile
 
-**State Management:**
-- [State transitions]
-- [Persistence strategy]
+`SettingsController` stores currency, country, date format, timezone, weekly summary preference, and opening balance. `ProfileController` updates the profile, changes the password, and deletes the account after password confirmation.
 
-**Dependencies:**
-- [Other components this component depends on]
-- [External services or libraries]
+### 6.10 Google Integration
 
-[Insert component-specific diagrams as needed]
-
-### 6.2 Component 2 Design
-
-_[Similar structure as 6.1 for the next component]_
-
-### 6.3 Design Patterns and Principles
-
-_Describe the design patterns and principles employed in the system design._
-
-**Design Patterns:**
-- **[Pattern Name]**: [How and where it's used in the system]
-- **[Additional patterns]**: [Usage details]
-
-**Design Principles:**
-- **SOLID Principles**: [How they are applied]
-- **[Other principles]**: [Application details]
-
-**Code Organization:**
-- [Package structure]
-- [Module organization]
-- [Naming conventions]
-- [Code style guidelines]
-
-### 6.4 Algorithm Descriptions
-
-_Describe any complex algorithms or business logic implemented in the system._
-
-**Algorithm Name:** [Name]
-
-**Purpose:** [What the algorithm accomplishes]
-
-**Inputs:** [Input parameters]
-
-**Outputs:** [Output values]
-
-**Steps:**
-1. [Step 1]
-2. [Step 2]
-3. ...
-
-**Time Complexity:** [O(n), O(log n), etc.]
-
-**Space Complexity:** [O(n), O(1), etc.]
-
-**Optimizations:** [Any performance optimizations implemented]
+`GoogleAuthController` handles redirect, callback, and disconnect with a six-request-per-minute throttle. `GoogleCalendarSyncController@sync` creates one `GoogleCalendarEvent` per transaction and relies on the unique key to avoid duplicates.
 
 ## 7. Security Architecture
 
-### 7.1 Authentication and Authorization
+### 7.1 Authentication and Authorisation
 
-_Describe the authentication and authorization mechanisms used in the system._
-
-**Authentication Methods:**
-- [User/password authentication]
-- [Multi-factor authentication]
-- [Single sign-on]
-- [OAuth/OIDC implementation]
-
-**Authorization Model:**
-- [Role-based access control (RBAC)]
-- [Attribute-based access control (ABAC)]
-- [Permission structures]
-
-**Identity Management:**
-- [User provisioning/de-provisioning]
-- [Account lifecycle management]
-- [Integration with directory services]
+Laravel session authentication protects every application route. Registration, login, logout, and password reset use the framework's built-in controllers. Authorisation uses policies and owner-scoped queries. A user must never reach another user's record by changing an ID.
 
 ### 7.2 Data Protection
 
-_Describe measures for protecting data at rest and in transit._
+- Passwords are hashed with the framework's default hasher.
+- Google tokens are stored server-side and never exposed to the browser.
+- Transactions have an `is_private` flag for user preference.
+- No real personal or financial data appears in tests, screenshots, or documents.
+- Database credentials live in `.env`, which is not committed.
 
-**Data Classification:**
-- [Classification levels]
-- [Handling requirements by classification]
+### 7.3 Validation
 
-**Encryption:**
-- [Data at rest encryption]
-- [Data in transit encryption]
-- [Key management]
+Every write uses a form request. Rules cover required fields, amount as a positive decimal, allowed type, existing category, valid date, and reasonable ranges. Validation errors return to the form with the old input.
 
-**Data Masking/Anonymization:**
-- [Approach for sensitive data]
-- [Implementation details]
+### 7.4 Rate Limiting
 
-### 7.3 Secure Communication
+The Google redirect and callback routes are limited to six requests per minute. Authentication routes use the framework's throttle.
 
-_Describe secure communication protocols and mechanisms._
+### 7.5 Audit and Traceability
 
-**Transport Security:**
-- [TLS version and configuration]
-- [Certificate management]
-
-**API Security:**
-- [API authentication]
-- [Request validation]
-- [Input sanitization]
-
-**Message Security:**
-- [Message signing]
-- [Message encryption]
-
-### 7.4 Audit and Compliance
-
-_Describe audit mechanisms and compliance considerations._
-
-**Audit Logging:**
-- [Events to be logged]
-- [Log format and storage]
-- [Retention policy]
-
-**Compliance Requirements:**
-- [Relevant regulations (GDPR, HIPAA, PCI-DSS, etc.)]
-- [Implementation approach for compliance]
-
-**Security Testing:**
-- [SAST/DAST approach]
-- [Penetration testing schedule]
-- [Vulnerability management]
+Transactions and goals are soft-deleted where appropriate so a record can be recovered. Notifications carry a stable key so an alert is not duplicated. The test suite provides evidence for each high-priority requirement.
 
 ## 8. Performance and Scalability
 
 ### 8.1 Performance Requirements
 
-_Specify the performance requirements and how they will be achieved._
+Main pages should load in under three seconds on the local environment. Dashboard and report queries are indexed by `user_id` and `occurred_on`. Aggregates are computed per request for the selected month, which is small for a student's data set.
 
-**Key Performance Indicators:**
-- [Response time targets]
-- [Throughput requirements]
-- [Resource utilization targets]
+### 8.2 Scalability
 
-**Performance Optimization Techniques:**
-- [Query optimization]
-- [Code optimization]
-- [Content delivery strategies]
+The design supports many users through per-user scoping and chunked scheduled jobs. It is not designed for public scale; a production version would add caching, a queue worker, and a managed database.
 
-### 8.2 Scalability Approach
+### 8.3 Caching
 
-_Describe the approach to scaling the system to handle increased load._
+No application cache is required for the MVP. Configuration and route caching can be enabled in a deployment.
 
-**Scaling Strategy:**
-- [Horizontal/Vertical scaling]
-- [Auto-scaling policies]
-- [Load balancing approach]
+### 8.4 Capacity
 
-**Stateless Design:**
-- [Session management]
-- [State distribution]
-
-**Database Scaling:**
-- [Read replicas]
-- [Sharding strategy]
-- [Connection pooling]
-
-### 8.3 Capacity Planning
-
-_Outline the capacity planning approach and resource requirements._
-
-**Resource Estimation:**
-- [CPU requirements]
-- [Memory requirements]
-- [Storage requirements]
-- [Network bandwidth]
-
-**Growth Projections:**
-- [Expected user growth]
-- [Data growth estimates]
-- [Transaction volume projections]
-
-### 8.4 Caching Strategy
-
-_Describe the caching strategy employed to improve performance._
-
-**Cache Levels:**
-- [Client-side caching]
-- [CDN caching]
-- [Application caching]
-- [Database caching]
-
-**Cache Invalidation:**
-- [Time-based expiration]
-- [Event-based invalidation]
-- [Cache consistency approach]
-
-**Cacheable Resources:**
-- [Static content]
-- [API responses]
-- [Computed data]
+A student typically records tens to low hundreds of transactions per month. The schema and indexes handle this comfortably on MySQL.
 
 ## 9. Error Handling and Fault Tolerance
 
-### 9.1 Error Handling Strategy
-
-_Describe the approach to handling errors and exceptions in the system._
-
-**Error Categorization:**
-- [User errors]
-- [System errors]
-- [Integration errors]
-
-**Error Reporting:**
-- [Error codes and messages]
-- [Logging approach]
-- [Monitoring and alerting]
-
-**User Error Feedback:**
-- [Error presentation guidelines]
-- [Localization approach]
-
-### 9.2 Fault Tolerance Mechanisms
-
-_Describe mechanisms implemented to ensure system resilience._
-
-**Resilience Patterns:**
-- [Circuit breaker implementation]
-- [Retry policies]
-- [Timeout strategies]
-- [Bulkheads]
-
-**Graceful Degradation:**
-- [Feature toggles]
-- [Fallback mechanisms]
-- [Service prioritization]
-
-### 9.3 Disaster Recovery
-
-_Outline the disaster recovery strategy for the system._
-
-**Recovery Objectives:**
-- [Recovery Time Objective (RTO)]
-- [Recovery Point Objective (RPO)]
-
-**Backup Strategy:**
-- [Backup frequency]
-- [Backup storage]
-- [Backup verification]
-
-**Recovery Procedures:**
-- [System restoration steps]
-- [Data recovery process]
-- [Testing approach]
+- Validation errors return to the form with a message and the old input.
+- A missing or foreign record returns 404, not another user's data.
+- Google and mail failures are caught and logged; they do not corrupt local records.
+- Scheduled commands use `withoutOverlapping` and `onOneServer` so a job does not run twice.
+- Recurring posting is capped at twelve iterations per rule per run to prevent runaway creation.
 
 ## 10. Deployment and DevOps
 
-### 10.1 Deployment Architecture
+### 10.1 Local Deployment
 
-_Describe the deployment architecture and environment configuration._
+```text
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm install && npm run build
+php artisan serve
+```
 
-**Deployment Topology:**
-- [Production environment]
-- [Disaster recovery environment]
-- [Network configuration]
+The application is reached at `http://127.0.0.1:8000` when served directly. The Laragon virtual host should point to the `public` directory so `http://moneymate.localhost` serves the app correctly.
 
-**Infrastructure as Code:**
-- [IaC tools (Terraform, CloudFormation, etc.)]
-- [Configuration management]
-- [Environment templating]
+### 10.2 Scheduler and Queue
 
-### 10.2 CI/CD Pipeline
+```text
+php artisan schedule:work
+php artisan queue:work
+```
 
-_Describe the continuous integration and continuous deployment pipeline._
-
-**CI Process:**
-- [Build triggers]
-- [Build steps]
-- [Quality gates]
-- [Artifact generation]
-
-**CD Process:**
-- [Deployment targets]
-- [Deployment strategy (blue/green, canary, etc.)]
-- [Approval workflows]
-- [Rollback procedures]
-
-**Pipeline Tools:**
-- [CI/CD platform]
-- [Additional tooling]
-
-[Insert CI/CD pipeline diagram]
+In production the scheduler would be a cron entry running `php artisan schedule:run` every minute.
 
 ### 10.3 Environment Configuration
 
-_Describe the approach to environment configuration management._
+`.env` holds the application key, database credentials, mail settings, and Google client id and secret. `.env.example` documents the required keys without secrets.
 
-**Configuration Management:**
-- [Environment-specific configurations]
-- [Secret management]
-- [Feature toggles]
+### 10.4 Monitoring
 
-**Infrastructure Scaling:**
-- [Scaling policies]
-- [Resource allocation]
-
-### 10.4 Monitoring and Observability
-
-_Describe the monitoring and observability approach._
-
-**Monitoring Strategy:**
-- [System metrics]
-- [Business metrics]
-- [User experience metrics]
-
-**Logging:**
-- [Centralized logging]
-- [Log aggregation]
-- [Log analysis]
-
-**Alerting:**
-- [Alert thresholds]
-- [Notification channels]
-- [Escalation procedures]
-
-**Observability Tools:**
-- [APM tools]
-- [Logging platform]
-- [Metrics visualization]
-- [Distributed tracing]
+The team checks the Laravel log, the scheduler output, and the queue output during testing. Failures are recorded as issues in MM-20.
 
 ## 11. Testing Strategy
 
-### 11.1 Testing Approach
+- **Unit and feature tests** cover authentication, transactions, budgets, goals, recurring posting, notifications, reports, and settings.
+- **Authorisation tests** attempt cross-user reads and writes.
+- **Validation tests** submit empty, malformed, zero, negative, and oversized values.
+- **Manual tests** cover the screens, charts, CSV export, and mail.
+- **Regression tests** are rerun after every fix.
 
-_Outline the overall testing strategy for the system._
-
-**Testing Levels:**
-- [Unit testing]
-- [Integration testing]
-- [System testing]
-- [User acceptance testing]
-
-**Testing Types:**
-- [Functional testing]
-- [Performance testing]
-- [Security testing]
-- [Usability testing]
-- [Compatibility testing]
-
-**Test Data Management:**
-- [Test data generation]
-- [Data masking for testing]
-- [Test environment data management]
-
-### 11.2 Test Environments
-
-_Describe the test environments required for the testing strategy._
-
-| Environment | Purpose | Configuration | Data Strategy |
-|-------------|---------|---------------|---------------|
-| Development | Developer testing | [Configuration] | [Data approach] |
-| Integration | Integration testing | [Configuration] | [Data approach] |
-| QA | System and acceptance testing | [Configuration] | [Data approach] |
-| Performance | Load and performance testing | [Configuration] | [Data approach] |
-
-### 11.3 Test Automation
-
-_Describe the test automation approach and frameworks._
-
-**Automation Framework:**
-- [Framework selection]
-- [Directory structure]
-- [Reporting mechanism]
-
-**Automated Test Types:**
-- [Unit test automation]
-- [API test automation]
-- [UI test automation]
-- [Integration test automation]
-
-**Test Coverage Goals:**
-- [Code coverage targets]
-- [Functionality coverage targets]
-
-### 11.4 Performance Testing
-
-_Describe the performance testing approach and tools._
-
-**Performance Test Types:**
-- [Load testing]
-- [Stress testing]
-- [Endurance testing]
-- [Spike testing]
-
-**Performance Testing Tools:**
-- [Selected tools]
-- [Test script approach]
-
-**Performance Scenarios:**
-- [Key scenarios to test]
-- [Load profiles]
-- [Success criteria]
+Full coverage and cases are in MM-17.
 
 ## 12. Implementation Plan
 
-### 12.1 Development Phases
-
-_Outline the phased approach to implementing the system._
-
-**Phase 1:**
-- [Components to be implemented]
-- [Timeline]
-- [Deliverables]
-
-**Phase 2:**
-- [Components to be implemented]
-- [Timeline]
-- [Deliverables]
-
-**[Additional phases as needed]**
-
-### 12.2 Resource Requirements
-
-_Specify the resources required for implementation._
-
-**Team Structure:**
-- [Roles and responsibilities]
-- [Team size]
-- [Skills required]
-
-**Development Environment:**
-- [Hardware requirements]
-- [Software tools]
-- [Access requirements]
-
-### 12.3 Implementation Risks
-
-_Identify risks to successful implementation and mitigation strategies._
-
-| Risk | Impact | Probability | Mitigation Strategy |
-|------|--------|-------------|---------------------|
-| [Risk 1] | [High/Medium/Low] | [High/Medium/Low] | [Mitigation approach] |
-| [Risk 2] | [Impact] | [Probability] | [Mitigation approach] |
-| [Additional risks] | [Impact] | [Probability] | [Mitigation approach] |
+| Phase | Scope | Owner | Target |
+|---|---|---|---|
+| Foundation | Authentication, profile, settings, schema | Shem Casul / Thomas Bandoy | 2026-12-11 |
+| Money records | Transactions, categories, balance, history | Shem Casul | 2026-12-18 |
+| Planning | Budgets, goals, recurring entries | Shem Casul | 2026-12-24 |
+| Insight | Dashboard, reports, charts, export | Shem Casul / Thomas Bandoy | 2026-12-22 |
+| Integration | Notifications, insights, weekly mail, Google | Shem Casul | 2026-12-28 |
+| Acceptance | UAT, fixes, handover | Lonie Wayne Licayan | 2026-12-31 |
 
 ## 13. Appendices
 
-### 13.1 Architecture Decision Records (ADRs)
+### 13.1 Architecture Decisions
 
-_Document key architecture decisions made during the design process._
+| ID | Decision | Reason |
+|---|---|---|
+| AD-01 | Use Laravel MVC | Team familiarity and built-in auth, validation, and scheduling |
+| AD-02 | Store money as `decimal(12,2)` | Avoid floating-point rounding |
+| AD-03 | Scope every query by user | Prevent cross-user data exposure |
+| AD-04 | Use scheduled commands, not cron scripts | Keep logic in the application and testable |
+| AD-05 | Use stable notification keys | Prevent duplicate alerts |
+| AD-06 | Keep Google optional | The app must work without external credentials |
 
-**ADR 1: [Decision Title]**
-- **Context:** [Decision context]
-- **Decision:** [Decision made]
-- **Status:** [Accepted/Superseded/etc.]
-- **Consequences:** [Resulting consequences]
-- **Alternatives Considered:** [Other options]
+### 13.2 Glossary
 
-**[Additional ADRs as needed]**
+| Term | Meaning |
+|---|---|
+| CSRF | Cross-site request forgery protection |
+| Policy | Authorisation rule for a model |
+| Scope | A reusable query constraint |
+| Queue | Deferred background work |
+| Scheduler | Laravel's periodic command runner |
 
-### 13.2 Technical Spike Results
+## Revision History
 
-_Summarize the results of any technical spikes or proof-of-concept work._
-
-**Spike: [Spike Name]**
-- **Purpose:** [Spike objective]
-- **Approach:** [How the spike was conducted]
-- **Results:** [Findings]
-- **Conclusions:** [Impact on design decisions]
-
-**[Additional spikes as needed]**
-
-### 13.3 Reference Code Examples
-
-_Provide reference code examples for key components or patterns._
-
-**Example 1: [Example Name]**
-```
-[Code sample]
-```
-
-**[Additional examples as needed]**
-
-### 13.4 Glossary
-
-_Define technical terms and project-specific terminology used in this document._
-
-| Term | Definition |
-|------|------------|
-| [Term 1] | [Definition] |
-| [Term 2] | [Definition] |
-| [Additional terms] | [Definitions] |
-
----
-
-## Document Writing Guidelines
-
-1. **Be specific and detailed**: Provide enough detail for implementation without being prescriptive about every coding decision.
-2. **Use consistent terminology**: Align with terms used in the SRS and other project documentation.
-3. **Include rationale**: Explain the "why" behind significant design decisions.
-4. **Keep diagrams updated**: Ensure all diagrams accurately reflect the current design.
-5. **Identify assumptions**: Clearly state assumptions that influenced design decisions.
-6. **Review for completeness**: Ensure all requirements from the SRS are addressed in the design.
-7. **Consider maintainability**: Document with future maintainers in mind.
-8. **Cross-reference**: Provide clear references to related documents and sections.
+| Version | Date | Description | Author |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Technical design completed against the implemented Laravel application | Shem Casul |

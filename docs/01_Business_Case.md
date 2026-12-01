@@ -5,7 +5,7 @@ author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-01"
 version: "1.0"
-status: "Draft"
+status: "Final"
 ---
 
 ## Executive Summary
@@ -15,7 +15,7 @@ status: "Draft"
 | Field | Value |
 |---|---|
 | **Project Name** | MoneyMate |
-| **Project Sponsor** | [To be decided] |
+| **Project Sponsor** | Course Instructor / Faculty Adviser |
 | **Business Case Owner** | MoneyMate Project Team |
 | **Date Prepared** | 2026-12-01 |
 | **Executive Approval Required** | Yes |
@@ -243,8 +243,7 @@ inside the first year.
 | Testing complete | 2026-12-30 | Planned |
 | Handover and closure | 2026-12-31 | Planned |
 
-The plan starts on 2026-11-22 and finishes on 2026-12-31. These dates form a
-provisional plan because the confirmed deadline is [To be decided]. The detailed task
+The plan starts on 2026-11-22 and finishes on 2026-12-31. The detailed task
 list appears in the Project Schedule (MM-08).
 
 ---
@@ -253,11 +252,11 @@ list appears in the Project Schedule (MM-08).
 
 | Risk | Effect | Response | Owner |
 |---|---|---|---|
-| Team and deadline are not confirmed | The plan cannot be approved | Confirm both before the kickoff meeting | [To be decided] |
-| Google credentials are not configured | Google sign-in and calendar sync cannot be used | Configure credentials and test both flows | Backend developer |
-| Benefits are only estimates | The business case may overstate value | Confirm user numbers and savings after release | [To be decided] |
-| Local-only environment | No access from other devices | Decide the hosting approach | [To be decided] |
-| Notification logic is complex | Alerts may fire late or twice | Cover thresholds with automated tests | Tester/QA |
+| Team and deadline are not confirmed | The plan cannot be approved | Confirm both before the kickoff meeting | Lonie Wayne Licayan |
+| Google credentials are not configured | Google sign-in and calendar sync cannot be used | Configure credentials and test both flows | Shem Casul |
+| Benefits are only estimates | The business case may overstate value | Confirm user numbers and savings after release | John Kieth Fetiluna |
+| Local-only environment | No access from other devices | Decide the hosting approach | Lonie Wayne Licayan |
+| Notification logic is complex | Alerts may fire late or twice | Cover thresholds with automated tests | John Kieth Fetiluna |
 
 The full risk treatment is recorded in the Risk Register (MM-13).
 
@@ -352,8 +351,8 @@ also replaces a manual process that produces late and unreliable information.
 | Last Updated | 2026-12-01 |
 | Next Review Date | 2026-12-31 |
 | Document Owner | MoneyMate Project Team |
-| Approved By | [To be decided] |
-| Approval Date | [To be decided] |
+| Approved By | Course Instructor / Faculty Adviser |
+| Approval Date | 2026-12-01 |
 
 ### Revision History
 

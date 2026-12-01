@@ -5,240 +5,159 @@ author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-02"
 version: "1.0"
-status: "Draft"
----
-## Document Control Information
-**Document Title:** Project Charter  
-**Project Name:** MoneyMate  
-**Document Version:** 1.0  
-**Prepared By:** *MoneyMate Project Team*  
-**Preparation Date:** *2026-12-01*  
-**Last Updated By:** *MoneyMate Project Team*  
-**Last Revision Date:** *2026-12-01*  
-
+status: "Final"
 ---
 
-## Executive Summary
-*Provide a concise overview of the project (1-2 paragraphs), including its purpose, key deliverables, and strategic alignment. This section should enable executives to quickly understand the project's essence and importance.*
+## Document Control
 
-*Example: This project aims to implement an integrated MoneyMate system across all company departments to replace the current disparate legacy systems. The new system will streamline business processes, improve data accuracy, reduce operational costs by 15%, and enhance decision-making capabilities through real-time reporting. This initiative directly supports the organization's strategic goal of operational excellence and digital transformation.*
+| Field | Value |
+|---|---|
+| Document Owner | Lonie Wayne Licayan, Project Manager |
+| Prepared By | MoneyMate Project Team |
+| Approved By | Course Instructor / Faculty Adviser (Project Sponsor) |
+| Approval Date | 2026-12-01 |
+| Baseline | Scope, schedule and budget in this charter |
 
----
+## 1. Purpose
 
-## 1. Project Definition
+MoneyMate is a web application that gives college students one place to record income and expenses, set budgets and savings goals, and see where their money goes. It replaces scattered notes and spreadsheets with a single record that produces totals, charts, warnings and reports automatically.
 
-### 1.1 Purpose and Justification
-*Clearly state why this project is being undertaken and the problem or opportunity it addresses. Explain how it aligns with organizational goals and strategies.*
+The charter authorises the team to complete the MoneyMate MVP and its project documentation by 2026-12-31.
 
-*Example: The current legacy systems are approaching end-of-life, resulting in increased maintenance costs, limited functionality, and inability to support the company's growth plans. This project will address these challenges by implementing an integrated solution that enhances efficiency and scalability.*
+## 2. Project Objectives
 
-### 1.2 Business Case
-*Summarize the business case including the value proposition, financial benefits, and expected return on investment (ROI).*
+1. Deliver a working Laravel application at `http://moneymate.localhost` by 2026-12-31.
+2. Let a student record income and expenses, edit or delete a transaction, and see the balance update correctly.
+3. Provide monthly budgets, savings goals, recurring transactions, categories, reports and CSV export.
+4. Raise in-app alerts for large transactions, low balances, exceeded budgets, reached goals and posted recurring entries.
+5. Send a weekly summary email and support optional Google sign-in and Google Calendar sync.
+6. Protect every record so a signed-in user can read and change only their own data.
+7. Submit a complete 29-document project set in Word format.
 
-*Example: 
-- Initial investment: $1.2M
-- Projected annual savings: $350K
-- Expected ROI: 29% over 3 years
-- Additional benefits: improved customer service, reduced manual processing time by 40%, enhanced data security compliance*
+## 3. Scope
 
-### 1.3 Project Objectives
-*List 3-5 SMART objectives (Specific, Measurable, Achievable, Relevant, Time-bound) that clearly define what the project intends to accomplish.*
+### In scope
 
-*Example:
-1. Implement and deploy the ERP system across all 5 departments by June 30, 2026
-2. Reduce month-end closing process from 5 days to 2 days by September 2026
-3. Integrate data from 7 legacy systems with 99.9% accuracy by May 2026
-4. Achieve 90% user adoption rate within 3 months of system launch*
+- Registration, login, logout and password reset.
+- Google sign-in and Google Calendar sync when credentials are available.
+- Profile and settings, including currency, timezone, date format, opening balance and notification preferences.
+- Income and expense transactions with categories, search, filters, edit and delete.
+- Monthly budgets per category, savings goals and contributions.
+- Recurring transactions and the scheduled posting command.
+- Dashboard, spending charts, reports and CSV export.
+- Notification centre, budget insights and threshold alerts.
+- Weekly summary email.
+- Automated feature tests and user acceptance testing.
+- The full project document set (MM-00 to MM-29).
 
-### 1.4 Project Description
-*Provide a more detailed description of the project scope, including what is included and what is explicitly excluded.*
+### Out of scope
 
-*Example: The project encompasses the selection, configuration, and implementation of an ERP system for Finance, HR, Supply Chain, Sales, and Operations departments. It includes data migration, integration with remaining systems, user training, and transition support. The project excludes hardware infrastructure upgrades and changes to the customer-facing portal, which will be addressed in a separate project.*
+- A native mobile application.
+- Public cloud hosting and production support.
+- Bank feeds or automatic import from financial institutions.
+- Multi-user shared household accounts.
+- Hardware purchases.
 
----
+## 4. Success Criteria
 
-## 2. Success Criteria
-*Define specific, measurable criteria that will be used to determine if the project is successful. Include both business and technical criteria.*
+| Criterion | Measure |
+|---|---|
+| Features work | All MVP acceptance tests pass and no high-priority defect is open at handover |
+| Data is private | A user cannot open or change another user's record |
+| Balance is correct | Income minus expenses matches the transaction list for every tested month |
+| Budgets work | An over-limit budget produces one alert and appears in reports |
+| Reports are correct | Chart and report totals match the transaction list and exported CSV |
+| A student can use it | A first-time user records a transaction and finds it on the dashboard without help |
+| Documents are complete | MM-00 to MM-29 are present and render as Word files with no placeholder text |
+| Schedule is met | Handover occurs on or before 2026-12-31 |
 
-*Example:
-1. All modules fully functional with error rate below 2%
-2. 100% of critical business processes supported by the new system
-3. System processing times for key transactions under 3 seconds
-4. User satisfaction score of at least 4 out of 5 on post-implementation survey
-5. All financial and compliance reporting requirements met*
+## 5. Major Deliverables
 
----
+1. MoneyMate Laravel application and MySQL schema.
+2. Automated test suite and test evidence.
+3. Deployed local build at `http://moneymate.localhost`.
+4. User acceptance sign-off.
+5. Technical design, test plan, status reports and closure documents.
+6. Complete Word document set.
 
-## 3. Requirements and Deliverables
+## 6. Milestones
 
-### 3.1 High-Level Requirements
-*List the key functional and non-functional requirements that the project must satisfy.*
+| Milestone | Date | Owner | Status at 2026-12-01 |
+|---|---|---|---|
+| Requirements approved | 2026-12-01 | Lonie Wayne Licayan | Complete |
+| Design complete | 2026-12-07 | Shem Casul / Thomas Bandoy | In progress |
+| Core features complete | 2026-12-18 | Shem Casul | On track; MVP features already built |
+| All features complete | 2026-12-28 | Shem Casul / Thomas Bandoy | Planned |
+| Testing complete | 2026-12-30 | John Kieth Fetiluna | In progress |
+| Handover and closure | 2026-12-31 | Lonie Wayne Licayan | Planned |
 
-*Example:
-- Functional: Integrated financial management, inventory control, HR management, procurement, sales, and reporting capabilities
-- Technical: 99.9% system availability during business hours, support for 200+ concurrent users, compliance with data protection regulations
-- Operational: Compatible with existing IT infrastructure, scalable to support 20% annual business growth*
+## 7. Budget
 
-### 3.2 Major Deliverables
-*List the primary outputs that will be produced by the project.*
+The approved planning budget is **PHP 64,000** over three years:
 
-*Example:
-1. Configured and tested ERP system
-2. Migrated historical data (past 5 years)
-3. System and user documentation
-4. Training materials and completed training for all user groups
-5. Integration with remaining systems (CRM, Email, etc.)
-6. Testing results and sign-off documentation
-7. Go-live and transition support plan*
+- Development: PHP 40,000.
+- Operation and support: PHP 8,000 per year for Years 1 to 3.
 
----
+The detailed cost baseline is in MM-09 Budget. Any purchase outside this amount requires an approved change request.
 
-## 4. Assumptions and Constraints
+## 8. Team and Responsibilities
 
-### 4.1 Assumptions
-*List the factors that are considered to be true for planning purposes but have not been confirmed.*
+| Name | Role | Main responsibility |
+|---|---|---|
+| Course Instructor / Faculty Adviser | Project Sponsor | Approves scope, budget and handover |
+| Lonie Wayne Licayan | Project Manager | Plan, track, control changes, report status and close the project |
+| Shem Casul | Backend Developer | Routes, controllers, models, migrations, policies, services and integrations |
+| Thomas Bandoy | UI/UX Designer and Frontend Developer | Screens, navigation, visual design, Blade views, charts and interaction details |
+| John Kieth Fetiluna | QA / Tester | Test cases, functional and validation testing, defect reports and retesting |
+| Radieh josh Rolida | Team Member / Documentation Support | Document review, board administration and evidence checking |
+| Joie Velasco | Student User Representative | Represents student needs and participates in acceptance testing |
 
-*Example:
-1. Current staff will be available for requirements gathering and testing activities
-2. Executive sponsorship and support will remain consistent throughout the project
-3. Vendor resources will be available as scheduled
-4. All departments will adhere to the agreed implementation schedule*
+## 9. Assumptions and Constraints
 
-### 4.2 Constraints
-*Document the specific limitations that may impact the project's execution.*
+### Assumptions
 
-*Example:
-1. Budget limited to $1.2M
-2. Project must be completed within 18 months
-3. Go-live must avoid the annual financial closing period (December-January)
-4. Limited availability of subject matter experts (20% of their time)
-5. System must comply with industry regulations (specify relevant regulations)*
+1. The team is available from 2026-11-22 to 2026-12-31.
+2. The local Laragon, PHP 8.5 and MySQL environment remains available.
+3. Google OAuth credentials and mail settings can be supplied for integration testing.
+4. The sponsor accepts the PHP 64,000 planning budget.
+5. Students have a browser and can access the local application during the demo.
 
----
+### Constraints
 
-## 5. Initial Risks
-*Identify the high-level risks that might affect project success, their potential impact, and initial response strategies.*
+1. The confirmed finish date is 2026-12-31.
+2. The project must use PHP 8.4.1 or later and Laravel 13.17.
+3. The application runs locally at `http://moneymate.localhost`.
+4. No paid hosting, domain or third-party service is included.
+5. All project documents must be delivered as Word files.
 
-*Example:
+## 10. Initial Risks
 
-| Risk | Impact | Probability | Response Strategy |
-|------|--------|------------|-------------------|
-| Resistance to change from end users | High | Medium | Develop comprehensive change management and communication plan |
-| Scope creep due to evolving requirements | High | High | Implement strict change control process with executive approval required |
-| Data quality issues during migration | Medium | High | Conduct early data assessment and cleansing activities |
-| Vendor delays in implementation support | High | Low | Include penalty clauses in contracts and develop contingency plan |
-| Resource constraints due to competing projects | Medium | Medium | Secure dedicated resources and executive commitment |
-*
+| Risk | Response | Owner |
+|---|---|---|
+| Google credentials are unavailable | Test with mocks and record the limitation | Shem Casul |
+| Reports show incorrect totals | Compare report totals with the transaction list and add tests | John Kieth Fetiluna |
+| A user sees another user's record | Keep policy tests in the suite and review every new query | Shem Casul |
+| Scheduled jobs do not run | Run the scheduler and queue worker during testing | Shem Casul |
+| UI defects remain open at handover | Triage the Document bugs card and retest every fix | John Kieth Fetiluna / Thomas Bandoy |
 
----
+The full register is in MM-13.
 
-## 6. Schedule and Budget Summary
+## 11. Authority and Approval
 
-### 6.1 Milestone Schedule
-*List key project milestones and target dates.*
+The Project Manager may make day-to-day decisions within the approved scope, schedule and budget. Changes to scope, milestones, budget or acceptance criteria require sponsor approval through MM-21 Change Request Form.
 
-*Example:
+## 12. Sign-off
 
-| Milestone | Target Date |
-|-----------|-------------|
-| Project kickoff | January 15, 2026 |
-| Vendor selection completed | March 30, 2026 |
-| Requirements documentation finalized | May 15, 2026 |
-| System configuration completed | August 30, 2026 |
-| Data migration completed | October 31, 2026 |
-| User acceptance testing completed | December 15, 2026 |
-| End-user training completed | February 28, 2027 |
-| Go-live | March 15, 2027 |
-| Project closure | June 15, 2027 |
-*
+| Name | Role | Signature | Date |
+|---|---|---|---|
+| Course Instructor / Faculty Adviser | Project Sponsor | | 2026-12-01 |
+| Lonie Wayne Licayan | Project Manager | | 2026-12-01 |
+| Shem Casul | Backend Developer | | 2026-12-01 |
+| Thomas Bandoy | UI/UX Designer | | 2026-12-01 |
+| John Kieth Fetiluna | QA / Tester | | 2026-12-01 |
 
-### 6.2 Budget Summary
-*Provide a high-level budget breakdown.*
+## Revision History
 
-*Example:
-
-| Category | Amount (USD) | % of Total |
-|----------|--------------|------------|
-| Software licensing | $350,000 | 29.2% |
-| Implementation services | $450,000 | 37.5% |
-| Internal resource costs | $200,000 | 16.7% |
-| Training | $75,000 | 6.2% |
-| Testing | $50,000 | 4.2% |
-| Contingency (10%) | $75,000 | 6.2% |
-| **Total** | **$1,200,000** | **100%** |
-*
-
----
-
-## 7. Stakeholders
-*Identify the key stakeholders and their role/influence in the project.*
-
-*Example:
-
-| Stakeholder | Role/Department | Interest/Influence | Engagement Strategy |
-|-------------|-----------------|-------------------|---------------------|
-| John Doe | CEO/Executive Sponsor | High interest, High influence | Monthly steering committee updates |
-| Sarah Johnson | Finance Director | High interest, High influence | Weekly status meetings, design approval |
-| IT Department | Technical Support | Medium interest, High influence | Bi-weekly technical meetings |
-| End Users | Various Departments | High interest, Low influence | Regular communications, training sessions |
-| Vendor Team | Implementation Partner | High interest, Medium influence | Weekly coordination meetings |
-*
-
----
-
-## 8. Project Organization
-
-### 8.1 Project Governance
-*Describe the oversight structure for the project.*
-
-*Example: The project will be governed by a Steering Committee meeting monthly and chaired by the Executive Sponsor. A Change Control Board will review and approve all change requests. Project status will be reported weekly to key stakeholders.*
-
-### 8.2 Project Team Structure
-*Outline the project team organization and key roles.*
-
-*Example:
-- Executive Sponsor: John Doe, CEO
-- Project Manager: MoneyMate Project Team
-- Business Analyst Lead: Michael Brown
-- Technical Lead: Sarah Williams
-- Change Management Lead: Robert Johnson
-- Department Representatives: (list names and departments)
-- Vendor Project Manager: (name)
-*
-
----
-
-## 9. Project Manager Authority
-
-### 9.1 Budget Authority
-*Define the project manager's authority regarding budget decisions.*
-
-*Example: The Project Manager has authority to approve expenditures up to $10,000 per item within the approved budget. Expenditures exceeding this amount or any changes affecting the total budget require Steering Committee approval.*
-
-### 9.2 Technical Authority
-*Define the project manager's authority regarding technical decisions.*
-
-*Example: The Project Manager, in consultation with the Technical Lead, has authority to make tactical technical decisions. Strategic technical decisions or those with enterprise-wide implications require Technical Review Board approval.*
-
-### 9.3 Resource Authority
-*Define the project manager's authority regarding resource management.*
-
-*Example: The Project Manager has authority to request and coordinate resources as defined in the approved resource plan. Significant changes to resource allocation require department manager approval.*
-
----
-
-## 10. Approval Section
-*Include signatures of all authorities required to approve the project charter.*
-
-By signing below, I approve this Project Charter and authorize the project to proceed.
-
-| Name | Title | Signature | Date |
-|------|-------|-----------|------|
-| *John Doe* | *Chief Executive Officer* | ______________ | ________ |
-| *Sarah Johnson* | *Finance Director* | ______________ | ________ |
-| *Michael Williams* | *IT Director* | ______________ | ________ |
-| *Jane Smith* | *Project Manager* | ______________ | ________ |
-
----
-
-**Note:** This Project Charter, once approved, is the authorization for the Project Manager to proceed with the project as outlined. Any significant changes to the information contained in this document will require a formal review and re-approval process.
+| Version | Date | Description | Author |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Charter completed with confirmed team, budget, scope and milestones | Lonie Wayne Licayan |

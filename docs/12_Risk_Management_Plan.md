@@ -5,278 +5,143 @@ author: "MoneyMate Project Team"
 date: "2026-12-01"
 doc-id: "MM-12"
 version: "1.0"
-status: "Draft"
+status: "Final"
 ---
-## Document Information
-- **Project Name**: [Enter Project Name]
-- **Project Manager**: [Name]
-- **Risk Manager**: [Name]
-- **Date**: [Date]
-- **Version**: 1.0
-- **Status**: [Draft/Approved/Active]
 
-## 1. Executive Summary
+## 1. Purpose and Scope
 
-### 1.1 Purpose
-This Risk Management Plan defines how risks will be identified, analyzed, and managed throughout the project lifecycle.
+This plan defines how the MoneyMate team identifies, assesses, responds to, and monitors risk from 2026-11-22 to 2026-12-31. It applies to the Laravel application, the MySQL database, the Google integration, the test programme, and the project documentation set.
 
-### 1.2 Scope
-This plan covers all project-related risks including:
-- Technical risks
-- Business risks
-- Operational risks
-- External risks
-- Resource risks
+The plan does not cover business risks outside the project, such as changes to the course timetable or the sponsor's grading policy. Those are recorded as assumptions and escalated to the sponsor if they affect delivery.
 
-### 1.3 Risk Management Objectives
-- Minimize the probability and impact of negative risks
-- Maximize the probability and impact of positive risks (opportunities)
-- Provide systematic approach to risk management
-- Enable proactive risk response
+## 2. Risk Management Approach
 
-## 2. Risk Management Methodology
+Risk management is a weekly activity, not a one-time workshop. The team follows five steps:
 
-### 2.1 Risk Management Process
-1. **Risk Identification** - Identify potential risks
-2. **Risk Analysis** - Assess probability and impact
-3. **Risk Response Planning** - Develop response strategies
-4. **Risk Monitoring** - Track risks and responses
-5. **Risk Control** - Implement risk responses
+1. **Identify** risks at planning sessions, weekly reviews, design reviews, and test checkpoints.
+2. **Assess** each risk for probability and impact and calculate a score.
+3. **Plan a response** with an owner, an action, and a due date.
+4. **Monitor** the trigger conditions and update the status each week.
+5. **Close** the risk when it can no longer occur or has been realised and handled.
 
-### 2.2 Risk Categories
-| Category | Description | Examples |
-|----------|-------------|----------|
-| Technical | Technology-related risks | System failures, integration issues |
-| Business | Business environment risks | Market changes, competition |
-| Operational | Day-to-day operation risks | Resource availability, process issues |
-| External | Outside project control | Regulatory changes, vendor issues |
-| Resource | People and equipment risks | Key person departure, equipment failure |
+The Project Manager maintains the register in MM-13 and reviews it every Friday. The QA tester adds technical and test risks. The backend developer adds data, security, and integration risks. The UI/UX designer adds usability and screen risks.
 
-### 2.3 Risk Identification Techniques
-- Brainstorming sessions
-- Expert interviews
-- Historical data analysis
-- Checklist reviews
-- SWOT analysis
-- Root cause analysis
+## 3. Risk Categories
 
-## 3. Risk Assessment Framework
+| Code | Category | Examples in MoneyMate |
+|---|---|---|
+| TEC | Technical | Framework version mismatch, migration failure, scheduled job failure |
+| DAT | Data | Incorrect balance, lost transaction, cross-user data exposure |
+| INT | Integration | Google OAuth unavailable, calendar sync failure, mail delivery failure |
+| QUA | Quality | Incomplete validation, untested edge case, regression after a fix |
+| SCH | Schedule | Late requirement, blocked task, unavailable team member |
+| RES | Resource | Backend capacity constraint, environment outage |
+| SCO | Scope | Unapproved feature request, unclear acceptance criteria |
+| USR | User and usability | Confusing screen, inaccessible control, poor first-use experience |
+| DOC | Documentation | Missing evidence, stale document, inconsistent project facts |
 
-### 3.1 Probability Scale
-| Level | Description | Probability Range |
-|-------|-------------|-------------------|
-| Very High | Almost certain to occur | 81-100% |
-| High | Likely to occur | 61-80% |
-| Medium | May occur | 41-60% |
-| Low | Unlikely to occur | 21-40% |
-| Very Low | Rare, but possible | 1-20% |
+## 4. Assessment Scales
 
-### 3.2 Impact Scale
-| Level | Cost Impact | Schedule Impact | Quality Impact | Scope Impact |
-|-------|-------------|-----------------|----------------|--------------|
-| Very High | >20% increase | >20% delay | Major degradation | Major scope reduction |
-| High | 10-20% increase | 10-20% delay | Significant degradation | Significant scope reduction |
-| Medium | 5-10% increase | 5-10% delay | Moderate degradation | Moderate scope reduction |
-| Low | 1-5% increase | 1-5% delay | Minor degradation | Minor scope reduction |
-| Very Low | <1% increase | <1% delay | Negligible impact | Negligible impact |
+### 4.1 Probability
 
-### 3.3 Risk Scoring Matrix
-| Probability \ Impact | Very Low | Low | Medium | High | Very High |
-|---------------------|----------|-----|--------|------|-----------|
-| **Very High** | 5 | 10 | 15 | 20 | 25 |
-| **High** | 4 | 8 | 12 | 16 | 20 |
-| **Medium** | 3 | 6 | 9 | 12 | 15 |
-| **Low** | 2 | 4 | 6 | 8 | 10 |
-| **Very Low** | 1 | 2 | 3 | 4 | 5 |
+| Level | Label | Definition |
+|---|---|---|
+| 5 | Almost certain | Expected to occur; already observed |
+| 4 | Likely | More likely than not |
+| 3 | Possible | Could occur during the project |
+| 2 | Unlikely | Small chance |
+| 1 | Rare | Only in exceptional circumstances |
 
-### 3.4 Risk Priority Levels
-- **Critical (20-25)**: Immediate attention required
-- **High (15-19)**: Senior management attention
-- **Medium (8-14)**: Management attention
-- **Low (4-7)**: Monitor and manage
-- **Very Low (1-3)**: Accept and monitor
+### 4.2 Impact
 
-## 4. Risk Response Strategies
+| Level | Label | Definition |
+|---|---|---|
+| 5 | Severe | Handover blocked, data lost, or scope cannot be delivered |
+| 4 | Major | Milestone missed, major rework, or sponsor escalation |
+| 3 | Moderate | Task delayed, workaround needed, quality reduced |
+| 2 | Minor | Small delay or cosmetic defect |
+| 1 | Negligible | No material effect |
 
-### 4.1 Negative Risk (Threat) Responses
-- **Avoid**: Eliminate the risk by changing the project plan
-- **Mitigate**: Reduce probability or impact
-- **Transfer**: Shift risk to third party (insurance, contracts)
-- **Accept**: Acknowledge risk and take no action
+### 4.3 Score and Priority
 
-### 4.2 Positive Risk (Opportunity) Responses
-- **Exploit**: Ensure the opportunity is realized
-- **Enhance**: Increase probability or positive impact
-- **Share**: Allocate ownership to third party best able to capture opportunity
-- **Accept**: Take advantage if opportunity occurs
+Score = probability × impact. Priority is assigned from the score:
 
-### 4.3 Response Planning Criteria
-| Risk Level | Response Required | Timeline | Authority |
-|------------|-------------------|----------|-----------|
-| Critical | Mandatory response plan | Immediate | Project Sponsor |
-| High | Detailed response plan | Within 1 week | Project Manager |
-| Medium | Basic response plan | Within 2 weeks | Risk Owner |
-| Low | Monitor only | As needed | Risk Owner |
-| Very Low | Document only | As needed | Risk Owner |
+| Score | Priority | Response requirement |
+|---|---|---|
+| 20–25 | Critical | Immediate response plan; sponsor informed within one working day |
+| 12–19 | High | Detailed response plan; reviewed weekly by the Project Manager |
+| 6–11 | Medium | Basic response plan; reviewed weekly by the risk owner |
+| 2–5 | Low | Monitor only |
+| 1 | Very low | Document only |
 
-## 5. Risk Register Template
+## 5. Response Strategies
 
-### 5.1 Risk Register Fields
-| Field | Description |
-|-------|-------------|
-| Risk ID | Unique identifier |
-| Risk Description | Clear description of the risk |
-| Risk Category | Category from defined list |
-| Probability | Likelihood of occurrence |
-| Impact | Consequence if occurs |
-| Risk Score | Probability × Impact |
-| Risk Priority | Critical/High/Medium/Low/Very Low |
-| Risk Owner | Person responsible for managing |
-| Response Strategy | Avoid/Mitigate/Transfer/Accept |
-| Response Actions | Specific actions to be taken |
-| Target Date | When response should be completed |
-| Status | Open/In Progress/Closed |
-| Residual Risk | Risk remaining after response |
+### 5.1 Threats
 
-### 5.2 Sample Risk Register
-| Risk ID | Description | Category | Prob | Impact | Score | Priority | Owner | Response | Actions | Due Date | Status |
-|---------|-------------|----------|------|--------|-------|----------|-------|----------|---------|----------|--------|
-| R001 | [Risk description] | [Category] | H | M | 12 | Medium | [Name] | Mitigate | [Actions] | [Date] | Open |
-| R002 | [Risk description] | [Category] | M | H | 12 | Medium | [Name] | Transfer | [Actions] | [Date] | In Progress |
+- **Avoid** — change the plan so the risk cannot occur.
+- **Mitigate** — reduce the probability or impact.
+- **Transfer** — move the impact to another party where a contract exists.
+- **Accept** — acknowledge the risk and hold a contingency.
+
+### 5.2 Opportunities
+
+- **Exploit** — make the opportunity certain.
+- **Enhance** — increase the probability or benefit.
+- **Share** — involve a partner who can capture the benefit.
+- **Accept** — take advantage if it occurs.
 
 ## 6. Roles and Responsibilities
 
-### 6.1 Risk Management Team
-| Role | Responsibilities |
-|------|------------------|
-| **Project Sponsor** | - Approve risk management plan<br>- Provide resources for risk responses<br>- Make go/no-go decisions |
-| **Project Manager** | - Overall risk management accountability<br>- Lead risk identification and planning<br>- Report risks to stakeholders |
-| **Risk Manager** | - Facilitate risk management process<br>- Maintain risk register<br>- Monitor risk responses |
-| **Risk Owners** | - Monitor assigned risks<br>- Implement risk responses<br>- Report status updates |
-| **Team Members** | - Identify risks in their areas<br>- Support risk assessment<br>- Execute risk responses |
+| Role | Name | Risk responsibility |
+|---|---|---|
+| Project Sponsor | Course Instructor / Faculty Adviser | Approves critical responses and accepts residual risk at handover |
+| Project Manager | Lonie Wayne Licayan | Owns the register, runs weekly reviews, escalates critical risks |
+| Backend Developer | Shem Casul | Owns technical, data, security, and integration risks |
+| UI/UX Designer and Frontend Developer | Thomas Bandoy | Owns usability, screen, and interaction risks |
+| QA / Tester | John Kieth Fetiluna | Owns quality and test-coverage risks; verifies mitigations |
+| Documentation Support | Radieh josh Rolida | Owns documentation and evidence risks |
+| Student User Representative | Joie Velasco | Raises user-experience risks from a student perspective |
 
-### 6.2 Risk Governance
-- **Risk Review Board**: [Composition and authority]
-- **Escalation Process**: [When and how to escalate]
-- **Decision Authority**: [Who can approve responses]
+Escalation: a risk with a score of 20 or more, or any risk that threatens the 2026-12-31 handover, goes to the sponsor within one working day with the response options and a recommendation.
 
-## 7. Risk Monitoring and Control
+## 7. Monitoring and Reporting
 
-### 7.1 Risk Review Schedule
-- **Daily**: Risk owner monitoring
-- **Weekly**: Team risk review
-- **Bi-weekly**: Risk register update
-- **Monthly**: Stakeholder risk report
-- **Phase Gates**: Comprehensive risk review
+- The register is reviewed at the Friday team review.
+- Each risk has a trigger condition so the team knows when it is becoming real.
+- New risks are added within one working day of being identified.
+- Closed risks stay in the register with a closure note for audit.
+- The weekly status report (MM-19) summarises changes to high and critical risks.
+- The performance review (MM-24) reports risk exposure against the plan.
 
-### 7.2 Risk Reporting
-| Report Type | Audience | Frequency | Content |
-|-------------|----------|-----------|---------|
-| Risk Dashboard | Project Team | Weekly | Top risks, trends, actions |
-| Risk Status | Stakeholders | Monthly | Risk summary, changes, issues |
-| Risk Report | Sponsor/Board | Quarterly | Comprehensive analysis |
+## 8. Risk Register Summary
 
-### 7.3 Risk Metrics
-- Number of risks by category
-- Number of risks by priority level
-- Risk closure rate
-- Risk response effectiveness
-- New risks identified per period
+The full register is in MM-13. The highest current exposures at 2026-12-01 are:
 
-## 8. Risk Communication Plan
+| ID | Risk | Score | Priority | Owner | Response |
+|---|---|---|---|---|---|
+| R-01 | Google OAuth credentials are unavailable for live testing | 16 | High | Shem Casul | Test with mocks, record the limitation, retest when credentials arrive |
+| R-02 | Report or chart totals disagree with the transaction list | 16 | High | Shem Casul | Compare totals in tests; fix the query before acceptance |
+| R-03 | A user can read or change another user's record | 20 | Critical | Shem Casul | Policy tests on every model; review every new query |
+| R-04 | Scheduled recurring postings or weekly mail do not run | 12 | High | Shem Casul | Run scheduler and queue worker during testing |
+| R-05 | Open UI defects remain at handover | 12 | High | Thomas Bandoy / John Kieth Fetiluna | Triage the Document bugs card and retest every fix |
+| R-06 | Backend capacity is overloaded near the deadline | 12 | High | Lonie Wayne Licayan | Protect backend time; route documentation and visual review elsewhere |
+| R-07 | Validation gaps allow bad amounts, dates, or categories | 12 | High | John Kieth Fetiluna | Run the validation checklist and add form-request tests |
+| R-08 | Local environment or database becomes unavailable | 9 | Medium | Shem Casul | Keep a backup and documented setup steps |
 
-### 8.1 Communication Matrix
-| Stakeholder | Information Needs | Method | Frequency | Owner |
-|-------------|-------------------|--------|-----------|-------|
-| Project Team | All risks, detailed status | Risk register, meetings | Weekly | Risk Manager |
-| Project Sponsor | High/critical risks | Dashboard, reports | Bi-weekly | Project Manager |
-| Steering Committee | Top risks, trends | Executive summary | Monthly | Project Manager |
+## 9. Tools and Techniques
 
-### 8.2 Risk Communication Guidelines
-- **Transparency**: All risks should be openly communicated
-- **Timeliness**: New risks communicated within 24 hours
-- **Clarity**: Use plain language, avoid jargon
-- **Actionable**: Include specific actions and timelines
+The team uses the Trello board for task and defect tracking, the repository for code and test evidence, and the project document set for baselines. Risk workshops are short and focused: a ten-minute review in the weekly meeting plus a deeper review before each milestone. No paid risk software is used.
 
-## 9. Risk Tools and Techniques
+## 10. Integration with Project Management
 
-### 9.1 Risk Analysis Tools
-- Risk probability and impact matrix
-- Monte Carlo simulation
-- Decision tree analysis
-- Sensitivity analysis
-- SWOT analysis
+Risk affects scope, schedule, cost, and quality. When a risk is realised it becomes an issue in MM-20 and, if it changes a baseline, a change request in MM-21. The RAID log (MM-22) gives one view of risks, assumptions, issues, and dependencies. The EVM dashboard (MM-25) shows the schedule and cost effect of realised risks.
 
-### 9.2 Risk Management Software
-- [Tool Name]: Primary risk register management
-- [Tool Name]: Risk analysis and modeling
-- [Dashboard Tool]: Risk reporting and visualization
+## 11. Continuous Improvement
 
-## 10. Training and Competency
+At closure the team records which risks occurred, which responses worked, and which warnings were missed. Those lessons feed MM-28 and improve the next project's risk approach.
 
-### 10.1 Training Requirements
-| Role | Training Required | Duration |
-|------|-------------------|----------|
-| Project Manager | Risk management certification | 16 hours |
-| Risk Owners | Risk identification and response | 8 hours |
-| Team Members | Risk awareness | 4 hours |
+## Revision History
 
-### 10.2 Competency Assessment
-- Risk identification skills
-- Risk analysis capabilities
-- Response planning experience
-- Communication skills
-
-## 11. Integration with Project Management
-
-### 11.1 Integration Points
-- **Project Planning**: Risk considerations in all plans
-- **Change Management**: Risk assessment for all changes
-- **Quality Management**: Risk-based quality planning
-- **Procurement**: Vendor risk assessment
-
-### 11.2 Risk Budget
-- **Risk Response Budget**: $[Amount] (% of project budget)
-- **Contingency Reserve**: $[Amount] (% of project budget)
-- **Management Reserve**: $[Amount] (% of project budget)
-
-## 12. Lessons Learned and Continuous Improvement
-
-### 12.1 Lessons Learned Process
-- Regular capture of risk management lessons
-- Post-project risk management review
-- Best practices documentation
-- Process improvement recommendations
-
-### 12.2 Process Improvement
-- Monthly process review
-- Stakeholder feedback collection
-- Industry best practice benchmarking
-- Tool and technique evaluation
-
-## 13. Appendices
-
-### Appendix A: Risk Register Template
-[Link to detailed risk register spreadsheet]
-
-### Appendix B: Risk Assessment Worksheets
-[Templates for different risk categories]
-
-### Appendix C: Risk Communication Templates
-[Email templates, report formats]
-
-### Appendix D: Risk Management Checklists
-[Checklists for different project phases]
-
----
-
-**Document Approval**
-
-| Role | Name | Signature | Date |
-|------|------|-----------|------|
-| Project Sponsor | [Name] | | |
-| Project Manager | [Name] | | |
-| Risk Manager | [Name] | | |
-
----
-*Tailor this worksheet to the selected organizational methodology and approval process.*
+| Version | Date | Description | Author |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Risk management plan completed with scales, roles, and current exposures | Lonie Wayne Licayan |
