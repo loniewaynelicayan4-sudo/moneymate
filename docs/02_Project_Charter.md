@@ -1,20 +1,27 @@
-# PROJECT CHARTER
-
+---
+title: "Project Charter"
+subtitle: "MoneyMate"
+author: "MoneyMate Project Team"
+date: "2026-12-01"
+doc-id: "MM-02"
+version: "1.0"
+status: "Draft"
+---
 ## Document Control Information
 **Document Title:** Project Charter  
-**Project Name:** *Enterprise Resource Planning Implementation*  
+**Project Name:** MoneyMate  
 **Document Version:** 1.0  
-**Prepared By:** *Jane Smith, PMP*  
-**Preparation Date:** *YYYY-MM-DD*  
-**Last Updated By:** *Jane Smith, PMP*  
-**Last Revision Date:** *YYYY-MM-DD*  
+**Prepared By:** *MoneyMate Project Team*  
+**Preparation Date:** *2026-12-01*  
+**Last Updated By:** *MoneyMate Project Team*  
+**Last Revision Date:** *2026-12-01*  
 
 ---
 
 ## Executive Summary
 *Provide a concise overview of the project (1-2 paragraphs), including its purpose, key deliverables, and strategic alignment. This section should enable executives to quickly understand the project's essence and importance.*
 
-*Example: This project aims to implement an integrated Enterprise Resource Planning (ERP) system across all company departments to replace the current disparate legacy systems. The new system will streamline business processes, improve data accuracy, reduce operational costs by 15%, and enhance decision-making capabilities through real-time reporting. This initiative directly supports the organization's strategic goal of operational excellence and digital transformation.*
+*Example: This project aims to implement an integrated MoneyMate system across all company departments to replace the current disparate legacy systems. The new system will streamline business processes, improve data accuracy, reduce operational costs by 15%, and enhance decision-making capabilities through real-time reporting. This initiative directly supports the organization's strategic goal of operational excellence and digital transformation.*
 
 ---
 
@@ -191,7 +198,7 @@
 
 *Example:
 - Executive Sponsor: John Doe, CEO
-- Project Manager: Jane Smith, PMP
+- Project Manager: MoneyMate Project Team
 - Business Analyst Lead: Michael Brown
 - Technical Lead: Sarah Williams
 - Change Management Lead: Robert Johnson
@@ -235,4 +242,3 @@ By signing below, I approve this Project Charter and authorize the project to pr
 ---
 
 **Note:** This Project Charter, once approved, is the authorization for the Project Manager to proceed with the project as outlined. Any significant changes to the information contained in this document will require a formal review and re-approval process.
-

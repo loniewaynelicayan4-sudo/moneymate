@@ -31,17 +31,16 @@ $sources = Get-ChildItem -Path $docs -Filter '*.md' -File |
 $built = 0
 foreach ($source in $sources) {
     $target = Join-Path $out ($source.BaseName + '.docx')
-    $title = ($source.BaseName -replace '^\d+_', '') -replace '_', ' '
 
+    # Title, author and date come from each file's YAML front matter.
+    # The templates number their own sections, so --number-sections is not used.
     $pandocArgs = @(
         $source.FullName,
         '--output', $target,
         '--from', 'gfm+smart',
         '--toc',
         '--toc-depth', '3',
-        '--number-sections',
-        '--resource-path', $docs,
-        '--metadata', "title=$title"
+        '--resource-path', $docs
     )
     if (Test-Path $reference) {
         $pandocArgs += @('--reference-doc', $reference)

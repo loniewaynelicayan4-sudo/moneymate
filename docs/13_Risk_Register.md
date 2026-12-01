@@ -1,17 +1,19 @@
-# PROJECT RISK REGISTER
-
-## Document Control Information
-**Project/Program Name:** *[Enterprise Resource Planning Implementation]*  
-**Document Version:** *1.0*  
-**Prepared By:** *[Jane Smith, PMP]*  
-**Preparation Date:** *[YYYY-MM-DD]*  
-**Last Updated By:** *[Jane Smith, PMP]*  
-**Last Revision Date:** *[YYYY-MM-DD]*  
-
 ---
-
-## Document Purpose
-*This Risk Register documents and tracks all identified risks for the [Project Name]. It serves as the central repository for risk information, including identification, analysis, response planning, and monitoring. This living document should be reviewed and updated regularly throughout the project lifecycle.*
+title: "Risk Register"
+subtitle: "MoneyMate"
+author: "MoneyMate Project Team"
+date: "2026-12-01"
+doc-id: "MM-13"
+version: "1.0"
+status: "Draft"
+---
+## Document Control Information
+**Project/Program Name:** *MoneyMate*  
+**Document Version:** *1.0*  
+**Prepared By:** *[MoneyMate Project Team]*  
+**Preparation Date:** *2026-12-01*  
+**Last Updated By:** *[MoneyMate Project Team]*  
+**Last Revision Date:** *2026-12-01*  
 
 ---
 
@@ -32,7 +34,7 @@
 ### 1.1 Risk Management Process Overview
 *Briefly describe the risk management approach for the project, including how risks will be identified, analyzed, responded to, and monitored.*
 
-*Example: This project follows a proactive risk management approach aligned with PMI best practices. Risks will be identified through team brainstorming sessions, stakeholder interviews, expert judgment, and lessons learned from similar projects. Risks will be analyzed quantitatively and qualitatively, with appropriate response strategies developed for each. Key risks will be monitored at weekly status meetings, with the full Risk Register reviewed monthly by the Project Steering Committee.*
+*Example: This project follows a proactive risk management approach adapted to the organization’s approved risk policy. Risks will be identified through team brainstorming sessions, stakeholder interviews, expert judgment, and lessons learned from similar projects. Risks will be analyzed quantitatively and qualitatively, with appropriate response strategies developed for each. Key risks will be monitored at weekly status meetings, with the full Risk Register reviewed monthly by the Project Steering Committee.*
 
 ### 1.2 Roles and Responsibilities
 
@@ -125,10 +127,12 @@
 | Score | Level | Description | Probability Range |
 |-------|-------|-------------|------------------|
 | 5 | Very High | Almost certain to occur | >90% |
-| 4 | High | Likely to occur | 70-90% |
-| 3 | Medium | May occur | 30-70% |
-| 2 | Low | Unlikely to occur | 10-30% |
+| 4 | High | Likely to occur | >70% to 90% |
+| 3 | Medium | May occur | >30% to 70% |
+| 2 | Low | Unlikely to occur | 10% to 30% |
 | 1 | Very Low | Rare occurrence | <10% |
+
+Record the assessment horizon and evidence for each probability estimate. These ordinal scores prioritize attention; their product is not an expected monetary loss. Calibrate impact boundaries to the project, specify inclusive/exclusive limits in consistent units, and require explicit acceptance authority even for low-scoring severe consequences.
 
 ### 3.2 Impact Assessment
 
@@ -262,11 +266,11 @@
 
 | Risk ID | Risk Description | Category | Probability (1-5) | Impact (1-5) | Risk Score | Priority | Response Strategy | Response Actions | Owner | Status | Due Date | Comments |
 |---------|------------------|----------|-------------------|--------------|------------|----------|-------------------|------------------|-------|--------|----------|----------|
-| *RISK-T-001* | *System integration with legacy applications may fail due to outdated APIs* | *Technical* | *4* | *5* | *20* | *High* | *Mitigate* | *1. Perform early integration testing with legacy systems<br>2. Develop API adapters<br>3. Prepare contingency plan for manual data transfer* | *John Smith* | *In Progress* | *YYYY-MM-DD* | *Integration test environment set up, preliminary tests showing compatibility issues with Finance system* |
-| *RISK-S-001* | *Key resources may be unavailable during critical implementation phase due to fiscal year-end activities* | *Schedule* | *3* | *4* | *12* | *Medium* | *Mitigate* | *1. Adjust project schedule to avoid fiscal year-end<br>2. Cross-train team members<br>3. Identify backup resources* | *Jane Doe* | *Planned* | *YYYY-MM-DD* | *HR has provided list of potential backup resources* |
+| *RISK-T-001* | *System integration with legacy applications may fail due to outdated APIs* | *Technical* | *4* | *5* | *20* | *High* | *Mitigate* | *1. Perform early integration testing with legacy systems<br>2. Develop API adapters<br>3. Prepare contingency plan for manual data transfer* | *John Smith* | *In Progress* | *2026-12-01* | *Integration test environment set up, preliminary tests showing compatibility issues with Finance system* |
+| *RISK-S-001* | *Key resources may be unavailable during critical implementation phase due to fiscal year-end activities* | *Schedule* | *3* | *4* | *12* | *Medium* | *Mitigate* | *1. Adjust project schedule to avoid fiscal year-end<br>2. Cross-train team members<br>3. Identify backup resources* | *Jane Doe* | *Planned* | *2026-12-01* | *HR has provided list of potential backup resources* |
 | *RISK-C-001* | *Vendor costs may exceed budget due to currency fluctuations* | *Cost* | *2* | *3* | *6* | *Low* | *Accept* | *Monitor currency trends, incorporate small contingency* | *Mike Johnson* | *Monitoring* | *N/A* | *Currency has been stable for past 6 months* |
-| *RISK-E-001* | *Regulatory changes may require system redesign* | *External* | *2* | *5* | *10* | *Medium* | *Mitigate/Transfer* | *1. Regular regulatory monitoring<br>2. Include compliance review in design phases<br>3. Include regulatory clause in vendor contract* | *Sarah Williams* | *Monitoring* | *YYYY-MM-DD* | *Regulatory review scheduled for next month* |
-| *RISK-CM-001* | *Users may resist adopting new system due to significant process changes* | *Change Management* | *4* | *4* | *16* | *High* | *Mitigate* | *1. Early stakeholder engagement<br>2. Comprehensive training program<br>3. Super-user network<br>4. Regular communication about benefits* | *Robert Brown* | *In Progress* | *YYYY-MM-DD* | *Initial stakeholder sessions completed with positive feedback* |
+| *RISK-E-001* | *Regulatory changes may require system redesign* | *External* | *2* | *5* | *10* | *Medium* | *Mitigate/Transfer* | *1. Regular regulatory monitoring<br>2. Include compliance review in design phases<br>3. Include regulatory clause in vendor contract* | *Sarah Williams* | *Monitoring* | *2026-12-01* | *Regulatory review scheduled for next month* |
+| *RISK-CM-001* | *Users may resist adopting new system due to significant process changes* | *Change Management* | *4* | *4* | *16* | *High* | *Mitigate* | *1. Early stakeholder engagement<br>2. Comprehensive training program<br>3. Super-user network<br>4. Regular communication about benefits* | *Robert Brown* | *In Progress* | *2026-12-01* | *Initial stakeholder sessions completed with positive feedback* |
 
 ---
 
@@ -276,10 +280,10 @@
 
 | Date | Risk ID | Change Description | Previous Values | New Values | Changed By | Reason for Change |
 |------|---------|--------------------|--------------------|-------------|------------|------------------|
-| *YYYY-MM-DD* | *RISK-T-001* | *Probability increased* | *Probability: 3* | *Probability: 4* | *John Smith* | *Initial integration test results showed more compatibility issues than expected* |
-| *YYYY-MM-DD* | *RISK-S-001* | *Status change* | *Status: Identified* | *Status: Planned* | *Jane Doe* | *Response plan finalized and approved* |
-| *YYYY-MM-DD* | *RISK-CM-001* | *Risk added* | *N/A* | *New risk* | *Robert Brown* | *Identified during stakeholder analysis* |
-| *YYYY-MM-DD* | *RISK-C-001* | *Risk closed* | *Status: Monitoring* | *Status: Closed* | *Mike Johnson* | *Risk no longer relevant as vendor payments complete* |
+| *2026-12-01* | *RISK-T-001* | *Probability increased* | *Probability: 3* | *Probability: 4* | *John Smith* | *Initial integration test results showed more compatibility issues than expected* |
+| *2026-12-01* | *RISK-S-001* | *Status change* | *Status: Identified* | *Status: Planned* | *Jane Doe* | *Response plan finalized and approved* |
+| *2026-12-01* | *RISK-CM-001* | *Risk added* | *N/A* | *New risk* | *Robert Brown* | *Identified during stakeholder analysis* |
+| *2026-12-01* | *RISK-C-001* | *Risk closed* | *Status: Monitoring* | *Status: Closed* | *Mike Johnson* | *Risk no longer relevant as vendor payments complete* |
 
 ---
 
@@ -289,5 +293,4 @@
 
 | Name | Title | Signature | Date |
 |------|-------|-----------|------|
-| *John Doe* | *Project Sponsor*
-
+| [Name] | Project Sponsor | [Signature/approval reference] | [Date] |

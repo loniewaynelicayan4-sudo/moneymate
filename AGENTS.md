@@ -131,6 +131,9 @@ Formal project documents live flat in `docs/` as markdown and are rendered to
 `.docx` with Pandoc. Do not hand-edit files in `docs/out/`; edit the `.md` source
 and rebuild.
 
+- Entry point: `docs/00_Document_Index.md` (MM-00 to MM-29, lifecycle order).
+- Every document carries YAML front matter (`title`, `subtitle`, `author`, `date`,
+  `doc-id`, `version`, `status`). Pandoc renders the title block from it; keep it current.
 - Build: `powershell -ExecutionPolicy Bypass -File docs/build.ps1`
 - Pandoc 3.14 portable: `%LOCALAPPDATA%\Programs\pandoc\pandoc.exe`
 - Styling template: `docs/_reference.docx` (regenerate with
