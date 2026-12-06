@@ -2,6 +2,9 @@
 title MoneyMate
 cd /d "%~dp0"
 
+rem Inherited MSYS/Git Bash shells can hand over a rewritten SESSION_PATH; let .env supply it.
+set "SESSION_PATH="
+
 rem Open the MoneyMate dev server, starting it first if port 8000 is not already listening.
 set "MM_URL=http://127.0.0.1:8000"
 set "PHP_EXE=C:\laragon\bin\php\php-8.5.13-Win32-vs17-x64\php.exe"
