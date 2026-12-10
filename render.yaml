@@ -46,10 +46,12 @@ services:
       # TiDB requires TLS; this CA bundle ships in the runtime image.
       - key: MYSQL_ATTR_SSL_CA
         value: /etc/ssl/certs/ca-certificates.crt
+      # Sessions and cache stay out of TiDB: every request used to pay a
+      # network round trip (twice) just to resume a session.
       - key: CACHE_STORE
-        value: database
+        value: file
       - key: SESSION_DRIVER
-        value: database
+        value: cookie
       - key: QUEUE_CONNECTION
         value: database
       # --- Mail ---

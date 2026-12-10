@@ -17,8 +17,8 @@ fi
 export APP_ENV="${APP_ENV:-production}"
 export APP_DEBUG="${APP_DEBUG:-false}"
 export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
-export CACHE_STORE="${CACHE_STORE:-database}"
-export SESSION_DRIVER="${SESSION_DRIVER:-database}"
+export CACHE_STORE="${CACHE_STORE:-file}"
+export SESSION_DRIVER="${SESSION_DRIVER:-cookie}"
 export QUEUE_CONNECTION="${QUEUE_CONNECTION:-database}"
 
 # Run pending migrations. Migrations are idempotent, so re-running on
