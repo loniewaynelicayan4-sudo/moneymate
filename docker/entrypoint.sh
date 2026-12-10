@@ -24,7 +24,8 @@ export QUEUE_CONNECTION="${QUEUE_CONNECTION:-database}"
 # Run pending migrations. Migrations are idempotent, so re-running on
 # every deploy/restart is safe.
 php artisan config:clear || true
-php artisan migrate --force --no-interaction
+php artisan migrate --force
+php artisan optimize --no-interaction
 
 # Cache for production. If APP_KEY is missing, config:cache would bake in
 # broken values, so only cache when a key exists.
