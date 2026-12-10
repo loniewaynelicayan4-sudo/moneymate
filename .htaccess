@@ -1,0 +1,21 @@
+# InfinityFree / shared-hosting front controller.
+#
+# On InfinityFree the web root is always htdocs/ and cannot be changed, so the
+# whole project is uploaded into htdocs/ and this file makes every request go
+# through the public/ directory instead. Do not upload this file anywhere else.
+#
+# Requests for sensitive paths (/.env, /storage/logs/laravel.log, /vendor/...)
+# are rewritten into /public/..., where those files do not exist, so they 404.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Serve /storage/* from storage/app/public (InfinityFree has no symlinks,
+    # so "php artisan storage:link" cannot be used). Must stay before the
+    # catch-all rule below.
+    RewriteRule ^storage/(.*)$ /storage/app/public/$1 [END]
+
+    # Route every other request through public/. The condition stops a second
+    # rewrite pass from turning /public/x into /public/public/x (endless loop).
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule (.*) /public/$1 [L]
+</IfModule>
