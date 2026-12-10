@@ -26,6 +26,11 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      # Must match the timezone users transact in (also used by the scheduled
+      # commands in routes/console.php). Without it, transactions made between
+      # 00:00 and 08:00 local time are dated the previous day.
+      - key: APP_TIMEZONE
+        value: Asia/Manila
       - key: LOG_CHANNEL
         value: stderr
       - key: APP_KEY

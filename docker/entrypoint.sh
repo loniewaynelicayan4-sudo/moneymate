@@ -15,6 +15,7 @@ fi
 
 # Sensible production defaults that don't require dashboard changes.
 export APP_ENV="${APP_ENV:-production}"
+export APP_TIMEZONE="${APP_TIMEZONE:-Asia/Manila}"
 export APP_DEBUG="${APP_DEBUG:-false}"
 export LOG_CHANNEL="${LOG_CHANNEL:-stderr}"
 export CACHE_STORE="${CACHE_STORE:-file}"
