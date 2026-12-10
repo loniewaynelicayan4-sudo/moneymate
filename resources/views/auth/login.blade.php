@@ -53,10 +53,4 @@
         New to MoneyMate?
         <a href="{{ route('register') }}" class="font-semibold text-brand hover:underline">Create an account</a>
     </p>
-
-    @if (app()->isLocal())
-        <p class="w-full rounded-xl bg-subtle px-4 py-3 text-center text-[12px] text-ink-muted">
-            Demo account: <span class="font-semibold text-ink-soft">demo@moneymate.test</span> · <span class="font-semibold text-ink-soft">password</span>
-        </p>
-    @endif
 </x-layouts.auth>

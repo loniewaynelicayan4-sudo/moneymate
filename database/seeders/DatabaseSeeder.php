@@ -11,12 +11,5 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CategorySeeder::class,
         ]);
-
-        // The demo account has a well-known password and must never be seeded outside local development.
-        if (app()->isLocal()) {
-            $this->call([
-                DemoDataSeeder::class,
-            ]);
-        }
     }
 }
