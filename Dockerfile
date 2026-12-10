@@ -34,12 +34,13 @@ FROM php:8.4-apache-bookworm
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
         unzip \
+        ca-certificates \
         libpq-dev \
         libonig-dev \
         libxml2-dev \
         libzip-dev \
         libicu-dev \
-    && docker-php-ext-install pdo_pgsql pgsql mbstring bcmath xml zip intl opcache \
+    && docker-php-ext-install pdo_mysql pdo_pgsql pgsql mbstring bcmath xml zip intl opcache \
     && a2enmod rewrite headers \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 

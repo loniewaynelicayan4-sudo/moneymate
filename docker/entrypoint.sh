@@ -21,8 +21,8 @@ export CACHE_STORE="${CACHE_STORE:-database}"
 export SESSION_DRIVER="${SESSION_DRIVER:-database}"
 export QUEUE_CONNECTION="${QUEUE_CONNECTION:-database}"
 
-# Wait briefly for Postgres, then migrate. Migrations are idempotent, so
-# re-running on every deploy/restart is safe.
+# Run pending migrations. Migrations are idempotent, so re-running on
+# every deploy/restart is safe.
 php artisan config:clear || true
 php artisan migrate --force --no-interaction
 
